@@ -54,6 +54,43 @@ actor Engine {
         return reply.folders(in: parent)
     }
 
+    func encryptedFiles(
+        in folder: RcloneClient.Folder,
+        using encryption: RcloneClient.Encryption
+    ) async throws -> [RcloneClient.RemoteFile] {
+        let location = RcloneClient.Destination(remote: folder.remote, folder: folder.path, fileName: "")
+        let encrypted = try place(of: location.encrypted(with: encryption))
+        let files = try await listFiles(at: encrypted)
+        if files.isEmpty {
+            let stored = try await listFiles(at: Place(location))
+            guard stored.isEmpty else { throw RcloneClient.Error.unreadableEncryptedFolder }
+        }
+        return files
+    }
+
+    private func listFiles(at place: Place) async throws -> [RcloneClient.RemoteFile] {
+        try Task.checkCancellation()
+        let job: JobReply = try call("operations/list", ListFilesRequest(fs: place.fs, remote: place.remote))
+        let id = RcloneClient.Transfer.ID(rawValue: job.jobid)
+        do {
+            return try await waitForFiles(id)
+        } catch is CancellationError {
+            cancel(id)
+            throw CancellationError()
+        }
+    }
+
+    private func waitForFiles(_ id: RcloneClient.Transfer.ID) async throws -> [RcloneClient.RemoteFile] {
+        while true {
+            try await Task.sleep(for: pollInterval)
+            let status: ListFilesStatus = try call("job/status", JobRequest(jobid: id.rawValue))
+            guard status.finished else { continue }
+            if status.success { return status.files }
+            if status.error == "directory not found" { return [] }
+            throw FileListingFailure(message: status.error)
+        }
+    }
+
     func makeFolder(_ folder: RcloneClient.Folder) throws {
         let _: NoReply = try call("operations/mkdir", FolderRequest(folder))
     }
@@ -70,6 +107,7 @@ actor Engine {
     ) async {
         let job: JobReply
         do {
+            try Task.checkCancellation()
             job = try call("operations/copyfile", request(for: copy))
         } catch {
             continuation.finish(throwing: error)
@@ -156,4 +194,10 @@ actor Engine {
         let reply = try? JSONDecoder().decode(ErrorReply.self, from: output)
         return reply?.error ?? String(decoding: output, as: UTF8.self)
     }
+}
+
+private struct FileListingFailure: LocalizedError {
+    let message: String
+
+    var errorDescription: String? { "Could not list files: \(message)" }
 }

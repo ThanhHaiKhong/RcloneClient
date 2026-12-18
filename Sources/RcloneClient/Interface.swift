@@ -24,5 +24,6 @@ public struct RcloneClient: Sendable {
     public var cancel: @Sendable (_ transfer: Transfer.ID) async -> Void
     /// The folders directly inside `parent`, by name.
     public var folders: @Sendable (_ parent: Folder) async throws -> [Folder]
+    public var encryptedFiles: @Sendable (_ folder: Folder, _ encryption: Encryption) async throws -> [RemoteFile]
     public var makeFolder: @Sendable (_ folder: Folder) async throws -> Void
 }

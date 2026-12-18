@@ -13,7 +13,7 @@ The package ships two products:
 ## Installation
 
 ```swift
-.package(url: "https://github.com/ThanhHaiKhong/RcloneClient.git", from: "1.3.0"),
+.package(url: "https://github.com/ThanhHaiKhong/RcloneClient.git", from: "1.4.0"),
 ```
 
 Add `RcloneClient` to your feature targets and `RcloneClientLive` to your app target. Import
@@ -58,6 +58,7 @@ as another parameter.
 | `upload(_ file: URL, _ destination:)` | `operations/copyfile` as an async job; yields a `Transfer` about every half second from `job/status` and the job's own `core/stats` group (bytes sent and total, the current speed and the time left), and stops the job when the stream is cancelled. |
 | `download(_ source:, _ file: URL)` | `operations/copyfile` the other way, from the remote to a local file, with the same progress. |
 | `cancel(_:)` | `job/stop`. |
+| `encryptedFiles(_ folder:, _ encryption:)` | Lists files directly inside the folder through a read-only crypt remote, returning decrypted names and sizes. |
 | `folders(_ parent:)` | `operations/list` with `dirsOnly`: the folders directly inside `parent`, sorted by name as Finder sorts them. |
 | `makeFolder(_:)` | `operations/mkdir`. |
 

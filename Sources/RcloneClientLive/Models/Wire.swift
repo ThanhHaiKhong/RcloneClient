@@ -192,6 +192,49 @@ struct ListFoldersRequest: Encodable {
     }
 }
 
+struct ListFilesRequest: Encodable {
+    let fs: String
+    let remote: String
+    let opt = Options()
+    let isAsync = true
+
+    struct Options: Encodable {
+        let filesOnly = true
+        let noModTime = true
+        let noMimeType = true
+    }
+
+    enum CodingKeys: String, CodingKey {
+        case fs, remote, opt
+        case isAsync = "_async"
+    }
+}
+
+struct ListFilesStatus: Decodable {
+    let finished: Bool
+    let success: Bool
+    let error: String
+    let output: Output?
+
+    struct Output: Decodable {
+        let list: [Entry]?
+    }
+
+    struct Entry: Decodable {
+        let name: String
+        let size: Int64
+
+        enum CodingKeys: String, CodingKey {
+            case name = "Name"
+            case size = "Size"
+        }
+    }
+
+    var files: [RcloneClient.RemoteFile] {
+        (output?.list ?? []).map { .init(name: $0.name, size: $0.size) }
+    }
+}
+
 struct ListReply: Decodable {
     let list: [Entry]
 

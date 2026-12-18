@@ -29,6 +29,7 @@ extension RcloneClient {
         download: { _, _ in sentFile() },
         cancel: { _ in },
         folders: { parent in MockConstants.folderNames.map(parent.appending) },
+        encryptedFiles: { _, _ in [RemoteFile(name: "Backup.mov", size: MockConstants.fileBytes)] },
         makeFolder: { _ in }
     )
 
@@ -41,6 +42,7 @@ extension RcloneClient {
         download: { _, _ in AsyncThrowingStream { _ in } },
         cancel: { _ in },
         folders: { _ in [] },
+        encryptedFiles: { _, _ in [] },
         makeFolder: { _ in }
     )
 

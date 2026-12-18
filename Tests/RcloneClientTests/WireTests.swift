@@ -10,6 +10,42 @@ struct WireTests {
         return try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
     }
 
+    @Test func theFileListRequestEncodesTheAsyncFlagAndSuppliedPath() throws {
+        let body = try json(ListFilesRequest(fs: "drive:", remote: "Vault"))
+        let options = try #require(body["opt"] as? [String: Any])
+
+        #expect(body["fs"] as? String == "drive:")
+        #expect(body["remote"] as? String == "Vault")
+        #expect(body["_async"] as? Bool == true)
+        #expect(options["filesOnly"] as? Bool == true)
+    }
+
+    @Test func anEmptyLocalCryptFolderHasNoFiles() async throws {
+        let root = URL.temporaryDirectory.appending(path: UUID().uuidString)
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let folder = root.appending(path: "Vault")
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: false)
+        let client = RcloneClient.liveValue
+        try await client.start(root.appending(path: "rclone.conf"))
+        try await client.createRemote(.init(name: "local", kind: .local, parameters: [:]))
+
+        let files = try await client.encryptedFiles(
+            .init(remote: "local", path: folder.path),
+            .init(password: "TEST-KEY")
+        )
+        #expect(files.isEmpty)
+    }
+
+    @Test func aSuccessfulEmptyListingReturnsNoFiles() throws {
+        let response = #"{"finished":true,"success":true,"error":"","output":{"list":[]}}"#
+        let status = try JSONDecoder().decode(ListFilesStatus.self, from: Data(response.utf8))
+
+        #expect(status.finished)
+        #expect(status.success)
+        #expect(status.files.isEmpty)
+    }
+
     @Test func aCopyGoesFromTheFilesFolderToTheRemoteFolderAsAJob() throws {
         let destination = RcloneClient.Destination(remote: "gdrive", folder: "CAPTUREs", fileName: "IMG_0001.HEIC")
         let file = Place(file: URL(fileURLWithPath: "/tmp/up/IMG_0001.HEIC"))

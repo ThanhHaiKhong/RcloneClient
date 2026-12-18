@@ -81,6 +81,19 @@ extension RcloneClient {
         private static let separator: Character = "/"
     }
 
+    public struct RemoteFile: Sendable, Equatable {
+        public let name: String
+        public let size: Int64
+
+        public init(
+            name: String,
+            size: Int64
+        ) {
+            self.name = name
+            self.size = size
+        }
+    }
+
     public struct Transfer: Sendable, Equatable {
         public var id: ID
         public var sentBytes: Int64
@@ -115,12 +128,15 @@ extension RcloneClient {
 
     public enum Error: Swift.Error, Sendable, Equatable, LocalizedError {
         case notStarted
+        case unreadableEncryptedFolder
         case rpc(status: Int, message: String)
         case unanswered(question: String)
         case transferFailed(message: String)
 
         public var errorDescription: String? {
             switch self {
+                case .unreadableEncryptedFolder:
+                    "The folder contains files that cannot be read with this encryption key."
                 case .notStarted:
                     "rclone has not been started."
                 case let .rpc(status, message):
