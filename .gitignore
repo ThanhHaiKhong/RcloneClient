@@ -1,0 +1,9 @@
+.build/
+.swiftpm/
+.DS_Store
+Package.resolved
+DerivedData/
+.claude/
+Engine/build/
+*.xcframework
+*.xcframework.zip
