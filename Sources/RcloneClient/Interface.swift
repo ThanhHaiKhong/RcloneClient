@@ -14,6 +14,13 @@ public struct RcloneClient: Sendable {
             _ in
             AsyncThrowingStream { $0.finish() }
         }
+    /// Copies the file at `source` to the local `file`, decrypting it when `source` is encrypted.
+    public var download:
+        @Sendable (_ source: Destination, _ file: URL) -> AsyncThrowingStream<Transfer, any Swift.Error> = {
+            _,
+            _ in
+            AsyncThrowingStream { $0.finish() }
+        }
     public var cancel: @Sendable (_ transfer: Transfer.ID) async -> Void
     /// The folders directly inside `parent`, by name.
     public var folders: @Sendable (_ parent: Folder) async throws -> [Folder]

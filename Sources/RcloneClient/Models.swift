@@ -17,10 +17,13 @@ extension RcloneClient {
         }
     }
 
+    /// A file on a remote: where an upload goes, or what a download reads.
     public struct Destination: Sendable, Equatable {
         public var remote: Remote.Name
         public var folder: String
         public var fileName: String
+        /// Set when the file is kept encrypted on the remote; nil keeps it as it is.
+        public var encryption: Encryption?
 
         public init(
             remote: Remote.Name,
@@ -30,6 +33,23 @@ extension RcloneClient {
             self.remote = remote
             self.folder = folder
             self.fileName = fileName
+        }
+
+        /// The same file, kept encrypted under `encryption`.
+        public func encrypted(with encryption: Encryption) -> Destination {
+            var destination = self
+            destination.encryption = encryption
+            return destination
+        }
+    }
+
+    /// rclone's crypt format: the file's contents and name encrypted under `password` and rclone's default
+    /// salt, the folders' names kept. The same password reads the file back, here or with rclone anywhere.
+    public struct Encryption: Sendable, Equatable {
+        public var password: String
+
+        public init(password: String) {
+            self.password = password
         }
     }
 
@@ -136,6 +156,7 @@ extension RcloneClient.Remote {
 
         public static let drive = Kind(rawValue: "drive")
         public static let dropbox = Kind(rawValue: "dropbox")
+        public static let local = Kind(rawValue: "local")
     }
 }
 

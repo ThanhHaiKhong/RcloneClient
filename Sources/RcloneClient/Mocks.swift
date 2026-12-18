@@ -25,29 +25,8 @@ extension RcloneClient {
         createRemote: { _ in },
         deleteRemote: { _ in },
         remotes: { ["gdrive"] },
-        upload: { _, _ in
-            AsyncThrowingStream { continuation in
-                let task = Task {
-                    do {
-                        for sentBytes in [MockConstants.fileBytes / 2, MockConstants.fileBytes] {
-                            try await Task.sleep(for: MockConstants.stepDelay)
-                            continuation.yield(
-                                Transfer(
-                                    id: Transfer.ID(rawValue: 1),
-                                    sentBytes: sentBytes,
-                                    totalBytes: MockConstants.fileBytes,
-                                    isFinished: sentBytes == MockConstants.fileBytes
-                                )
-                            )
-                        }
-                        continuation.finish()
-                    } catch {
-                        continuation.finish(throwing: error)
-                    }
-                }
-                continuation.onTermination = { _ in task.cancel() }
-            }
-        },
+        upload: { _, _ in sentFile() },
+        download: { _, _ in sentFile() },
         cancel: { _ in },
         folders: { parent in MockConstants.folderNames.map(parent.appending) },
         makeFolder: { _ in }
@@ -59,8 +38,34 @@ extension RcloneClient {
         deleteRemote: { _ in },
         remotes: { [] },
         upload: { _, _ in AsyncThrowingStream { _ in } },
+        download: { _, _ in AsyncThrowingStream { _ in } },
         cancel: { _ in },
         folders: { _ in [] },
         makeFolder: { _ in }
     )
+
+    /// A file going in two halves, one step apart.
+    private static func sentFile() -> AsyncThrowingStream<Transfer, any Swift.Error> {
+        AsyncThrowingStream { continuation in
+            let task = Task {
+                do {
+                    for sentBytes in [MockConstants.fileBytes / 2, MockConstants.fileBytes] {
+                        try await Task.sleep(for: MockConstants.stepDelay)
+                        continuation.yield(
+                            Transfer(
+                                id: Transfer.ID(rawValue: 1),
+                                sentBytes: sentBytes,
+                                totalBytes: MockConstants.fileBytes,
+                                isFinished: sentBytes == MockConstants.fileBytes
+                            )
+                        )
+                    }
+                    continuation.finish()
+                } catch {
+                    continuation.finish(throwing: error)
+                }
+            }
+            continuation.onTermination = { _ in task.cancel() }
+        }
+    }
 }

@@ -13,7 +13,7 @@ The package ships two products:
 ## Installation
 
 ```swift
-.package(url: "https://github.com/ThanhHaiKhong/RcloneClient.git", from: "1.2.0"),
+.package(url: "https://github.com/ThanhHaiKhong/RcloneClient.git", from: "1.3.0"),
 ```
 
 Add `RcloneClient` to your feature targets and `RcloneClientLive` to your app target. Import
@@ -56,9 +56,18 @@ as another parameter.
 | `deleteRemote(_:)` | `config/delete`. |
 | `remotes()` | `config/listremotes`. |
 | `upload(_ file: URL, _ destination:)` | `operations/copyfile` as an async job; yields a `Transfer` about every half second from `job/status` and the job's own `core/stats` group (bytes sent and total, the current speed and the time left), and stops the job when the stream is cancelled. |
+| `download(_ source:, _ file: URL)` | `operations/copyfile` the other way, from the remote to a local file, with the same progress. |
 | `cancel(_:)` | `job/stop`. |
 | `folders(_ parent:)` | `operations/list` with `dirsOnly`: the folders directly inside `parent`, sorted by name as Finder sorts them. |
 | `makeFolder(_:)` | `operations/mkdir`. |
+
+A `Destination` set `encrypted(with: Encryption(password:))` is kept in rclone's
+[crypt](https://rclone.org/crypt/) format: an upload encrypts the file's contents and its name under
+the password and rclone's default salt, leaving the folders' names as they are, and a download decrypts
+it. Nothing is saved in `rclone.conf`: the engine obscures the password with `core/obscure` and opens an
+on-the-fly crypt remote (`:crypt,remote='gdrive:',password=…,directory_name_encryption=false:<folder>`)
+for that one copy. rclone stores no key or salt on the remote, so the password is the only way back in;
+with rclone on a computer, a crypt remote with that password and no salt reads the files.
 
 A `Folder` is a remote and a path from its root (`""` for the root); `appending(_:)` goes one level down.
 On Google Drive with the `drive.file` scope, a listing holds only the folders your app made.
@@ -74,12 +83,16 @@ simulator, and packs both into `Rclone.xcframework`:
 scripts/build-engine.sh v1.76.1 drive dropbox local
 ```
 
+The crypt backend needs no entry: rclone's `fs/operations`, which the engine links for its copy
+commands, imports it, so every engine build has it (a build naming `crypt` too came out the same
+size, 31,184,712 bytes for the device library).
+
 Each engine build is published as a GitHub Release named `engine-<rclone version>` with the zip
 attached, and `Package.swift` pins it as a binary target by URL and checksum.
 
 | Release | rclone | Backends |
 |---|---|---|
-| `engine-v1.76.1` | v1.76.1 | drive, dropbox, local |
+| `engine-v1.76.1` | v1.76.1 | drive, dropbox, local (and crypt) |
 
 ## Licence
 

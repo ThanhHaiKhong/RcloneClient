@@ -12,7 +12,8 @@ struct WireTests {
 
     @Test func aCopyGoesFromTheFilesFolderToTheRemoteFolderAsAJob() throws {
         let destination = RcloneClient.Destination(remote: "gdrive", folder: "CAPTUREs", fileName: "IMG_0001.HEIC")
-        let request = CopyFileRequest(file: URL(fileURLWithPath: "/tmp/up/IMG_0001.HEIC"), destination: destination)
+        let file = Place(file: URL(fileURLWithPath: "/tmp/up/IMG_0001.HEIC"))
+        let request = CopyFileRequest(from: file, to: Place(destination))
 
         let body = try json(request)
 
@@ -21,6 +22,48 @@ struct WireTests {
         #expect(body["dstFs"] as? String == "gdrive:CAPTUREs")
         #expect(body["dstRemote"] as? String == "IMG_0001.HEIC")
         #expect(body["_async"] as? Bool == true)
+    }
+
+    @Test func aDownloadCopiesFromTheRemoteFolderToTheLocalFile() throws {
+        let source = RcloneClient.Destination(remote: "dropbox", folder: "CAPTUREs", fileName: "a.jpg")
+        let request = CopyFileRequest(from: Place(source), to: Place(file: URL(fileURLWithPath: "/tmp/down/a.jpg")))
+
+        let body = try json(request)
+
+        #expect(body["srcFs"] as? String == "dropbox:CAPTUREs")
+        #expect(body["srcRemote"] as? String == "a.jpg")
+        #expect(body["dstFs"] as? String == "/tmp/down")
+        #expect(body["dstRemote"] as? String == "a.jpg")
+    }
+
+    @Test func anEncryptedFileGoesThroughACryptRemoteOverItsRemotesRootKeepingFolderNames() {
+        let destination = RcloneClient.Destination(remote: "gdrive", folder: "CAPTUREs/Vault", fileName: "a.jpg")
+
+        let place = Place(destination, encryptedWithObscured: "c2VjcmV0")
+
+        #expect(
+            place.fs
+                == ":crypt,remote='gdrive:',password=c2VjcmV0,directory_name_encryption=false:CAPTUREs/Vault"
+        )
+        #expect(place.remote == "a.jpg")
+    }
+
+    @Test func thePasswordIsObscuredByRcloneBeforeItIsUsed() throws {
+        let body = try json(ObscureRequest(clear: "ABCD-EFGH"))
+
+        #expect(body["clear"] as? String == "ABCD-EFGH")
+        let reply = try JSONDecoder().decode(ObscureReply.self, from: Data(#"{"obscured":"c2VjcmV0"}"#.utf8))
+        #expect(reply.obscured == "c2VjcmV0")
+    }
+
+    @Test func anEncryptedDestinationIsTheSameFileWithItsEncryption() {
+        let destination = RcloneClient.Destination(remote: "gdrive", folder: "", fileName: "a.jpg")
+
+        let encrypted = destination.encrypted(with: RcloneClient.Encryption(password: "key"))
+
+        #expect(encrypted.encryption == RcloneClient.Encryption(password: "key"))
+        #expect(encrypted.fileName == "a.jpg")
+        #expect(destination.encryption == nil)
     }
 
     @Test func aRemoteIsCreatedWithoutQuestionsToTheUser() throws {

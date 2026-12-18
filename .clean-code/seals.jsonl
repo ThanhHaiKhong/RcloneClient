@@ -209,3 +209,67 @@
 {"c": "G3:3f86759f:e1faa133", "d": "2026-12-18", "f": "unit", "k": "8500793b199cd3b6", "l": "swift", "p": "Tests/RcloneClientTests/WireTests.swift", "x": 3}
 {"c": "N1:288099c5:e1faa133", "d": "2026-12-18", "f": "decl", "k": "a4dc2ba604a62536", "l": "swift", "p": "Tests/RcloneClientTests/WireTests.swift", "x": 3}
 {"c": "G3:3f86759f:e1faa133", "d": "2026-12-18", "f": "unit", "k": "cf78429bf2813bc6", "l": "swift", "p": "Tests/RcloneClientTests/WireTests.swift", "x": 3}
+{"c": "C2:0ff47188:- C4:3dca246b:e1faa133", "d": "2026-12-18", "f": "body", "k": "37292fc0302b4bcf", "l": "swift", "p": "Sources/RcloneClient/Interface.swift", "x": 3}
+{"c": "G8:774053fa:e1faa133", "d": "2026-12-18", "f": "file", "k": "42915de3bfae46cf", "l": "swift", "p": "Sources/RcloneClient/Interface.swift", "x": 3}
+{"c": "C2:0ff47188:- C4:3dca246b:e1faa133", "d": "2026-12-18", "f": "body", "k": "cc9e55183ad11e86", "l": "swift", "p": "Sources/RcloneClient/Interface.swift", "x": 3}
+{"c": "N1:288099c5:e1faa133", "d": "2026-12-18", "f": "decl", "k": "eccf34da03984f3e", "l": "swift", "p": "Sources/RcloneClient/Mocks.swift", "x": 3}
+{"c": "G2:291775ba:- G20:3dfee355:- G26:12a39105:e1faa133 G3:3f86759f:e1faa133 G30:3e45f1d7:e1faa133 G31:b457d23b:-", "d": "2026-12-18", "f": "unit", "k": "eccf34da03984f3e", "l": "swift", "p": "Sources/RcloneClient/Mocks.swift", "x": 3}
+{"c": "G8:774053fa:e1faa133", "d": "2026-12-18", "f": "file", "k": "e79035ad0d727f4b", "l": "swift", "p": "Sources/RcloneClient/Mocks.swift", "x": 3}
+{"c": "G34:80d78a22:e1faa133", "d": "2026-12-18", "f": "body", "k": "eccf34da03984f3e", "l": "swift", "p": "Sources/RcloneClient/Mocks.swift", "x": 3}
+{"c": "N1:288099c5:e1faa133", "d": "2026-12-18", "f": "decl", "k": "f57eac2a0765371a", "l": "swift", "p": "Sources/RcloneClient/Mocks.swift", "x": 3}
+{"c": "G2:291775ba:- G20:3dfee355:- G26:12a39105:e1faa133 G3:3f86759f:e1faa133 G30:3e45f1d7:e1faa133 G31:b457d23b:-", "d": "2026-12-18", "f": "unit", "k": "f57eac2a0765371a", "l": "swift", "p": "Sources/RcloneClient/Mocks.swift", "x": 3}
+{"c": "G34:80d78a22:e1faa133", "d": "2026-12-18", "f": "body", "k": "f57eac2a0765371a", "l": "swift", "p": "Sources/RcloneClient/Mocks.swift", "x": 3}
+{"c": "N1:288099c5:e1faa133", "d": "2026-12-18", "f": "decl", "k": "401da5df1724a230", "l": "swift", "p": "Sources/RcloneClient/Mocks.swift", "x": 3}
+{"c": "G2:291775ba:- G20:3dfee355:- G26:12a39105:e1faa133 G3:3f86759f:e1faa133 G30:3e45f1d7:e1faa133 G31:b457d23b:- N7:d8bb88a8:e1faa133", "d": "2026-12-18", "f": "unit", "k": "359f6b710de2b596", "l": "swift", "p": "Sources/RcloneClient/Mocks.swift", "x": 3}
+{"c": "G34:80d78a22:e1faa133", "d": "2026-12-18", "f": "body", "k": "a2a5f4ba8f77667a", "l": "swift", "p": "Sources/RcloneClient/Mocks.swift", "x": 3}
+{"c": "C2:0ff47188:- C4:3dca246b:e1faa133", "d": "2026-12-18", "f": "body", "k": "f3394f5a29d057ae", "l": "swift", "p": "Sources/RcloneClient/Models.swift", "x": 3}
+{"c": "N1:288099c5:e1faa133", "d": "2026-12-18", "f": "decl", "k": "978efb7766f04d36", "l": "swift", "p": "Sources/RcloneClient/Models.swift", "x": 3}
+{"c": "G8:774053fa:e1faa133", "d": "2026-12-18", "f": "file", "k": "5d2f742f04088b0f", "l": "swift", "p": "Sources/RcloneClient/Models.swift", "x": 3}
+{"c": "N1:288099c5:e1faa133", "d": "2026-12-18", "f": "decl", "k": "f6cc5d3eee6196bf", "l": "swift", "p": "Sources/RcloneClient/Models.swift", "x": 3}
+{"c": "G2:291775ba:- G20:3dfee355:- G26:12a39105:e1faa133 G31:b457d23b:- N7:d8bb88a8:e1faa133", "d": "2026-12-18", "f": "unit", "k": "0fcff7679972b5a7", "l": "swift", "p": "Sources/RcloneClient/Models.swift", "x": 3}
+{"c": "N1:288099c5:e1faa133", "d": "2026-12-18", "f": "decl", "k": "d30c2081431f8442", "l": "swift", "p": "Sources/RcloneClient/Models.swift", "x": 3}
+{"c": "N1:288099c5:e1faa133", "d": "2026-12-18", "f": "decl", "k": "6ddeb701e5f48363", "l": "swift", "p": "Sources/RcloneClient/Models.swift", "x": 3}
+{"c": "G2:291775ba:- G20:3dfee355:- G26:12a39105:e1faa133 G31:b457d23b:- N7:d8bb88a8:e1faa133", "d": "2026-12-18", "f": "unit", "k": "38f6c5c7b8e016ea", "l": "swift", "p": "Sources/RcloneClient/Models.swift", "x": 3}
+{"c": "C2:0ff47188:- C4:3dca246b:e1faa133", "d": "2026-12-18", "f": "body", "k": "6551c45bbf8fc9e1", "l": "swift", "p": "Sources/RcloneClient/Models.swift", "x": 3}
+{"c": "C2:0ff47188:- C4:3dca246b:e1faa133", "d": "2026-12-18", "f": "body", "k": "c6104410e12f7903", "l": "swift", "p": "Sources/RcloneClient/Models.swift", "x": 3}
+{"c": "C2:0ff47188:- C4:3dca246b:e1faa133", "d": "2026-12-18", "f": "body", "k": "a8e2fe6ab01f8124", "l": "swift", "p": "Sources/RcloneClient/Models.swift", "x": 3}
+{"c": "G2:291775ba:- G20:3dfee355:- G26:12a39105:e1faa133 G30:3e45f1d7:e1faa133 G31:b457d23b:- N7:d8bb88a8:e1faa133", "d": "2026-12-18", "f": "unit", "k": "e1cff00810f55908", "l": "swift", "p": "Sources/RcloneClientLive/Live.swift", "x": 3}
+{"c": "G8:774053fa:e1faa133", "d": "2026-12-18", "f": "file", "k": "0ff5ff8cdc3c0bf6", "l": "swift", "p": "Sources/RcloneClientLive/Live.swift", "x": 3}
+{"c": "G34:80d78a22:e1faa133", "d": "2026-12-18", "f": "body", "k": "87d83d4e05b40cf3", "l": "swift", "p": "Sources/RcloneClientLive/Live.swift", "x": 3}
+{"c": "N1:288099c5:e1faa133", "d": "2026-12-18", "f": "decl", "k": "cf1f402a0ad608ab", "l": "swift", "p": "Sources/RcloneClientLive/Models/Wire.swift", "x": 3}
+{"c": "G2:291775ba:- G20:3dfee355:- G26:12a39105:e1faa133 G30:3e45f1d7:e1faa133 G31:b457d23b:- N7:d8bb88a8:e1faa133", "d": "2026-12-18", "f": "unit", "k": "8e00b2f9f9e3d979", "l": "swift", "p": "Sources/RcloneClientLive/Models/Wire.swift", "x": 3}
+{"c": "G8:774053fa:e1faa133", "d": "2026-12-18", "f": "file", "k": "e14d331b25ee87fa", "l": "swift", "p": "Sources/RcloneClientLive/Models/Wire.swift", "x": 3}
+{"c": "G34:80d78a22:e1faa133", "d": "2026-12-18", "f": "body", "k": "11c50a9626d33c57", "l": "swift", "p": "Sources/RcloneClientLive/Models/Wire.swift", "x": 3}
+{"c": "C2:0ff47188:- C4:3dca246b:e1faa133", "d": "2026-12-18", "f": "body", "k": "ea242b2d5d8dc88c", "l": "swift", "p": "Sources/RcloneClientLive/Models/Wire.swift", "x": 3}
+{"c": "N1:288099c5:e1faa133", "d": "2026-12-18", "f": "decl", "k": "acb649d36a00313f", "l": "swift", "p": "Sources/RcloneClientLive/Models/Wire.swift", "x": 3}
+{"c": "N1:288099c5:e1faa133", "d": "2026-12-18", "f": "decl", "k": "93cf0868a16a41b6", "l": "swift", "p": "Sources/RcloneClientLive/Models/Wire.swift", "x": 3}
+{"c": "G2:291775ba:- G20:3dfee355:- G26:12a39105:e1faa133 G31:b457d23b:- N7:d8bb88a8:e1faa133", "d": "2026-12-18", "f": "unit", "k": "c7fa7e6f7c18993b", "l": "swift", "p": "Sources/RcloneClientLive/Models/Wire.swift", "x": 3}
+{"c": "N1:288099c5:e1faa133", "d": "2026-12-18", "f": "decl", "k": "8995b6baaf00b7c0", "l": "swift", "p": "Sources/RcloneClientLive/Models/Wire.swift", "x": 3}
+{"c": "G2:291775ba:- G20:3dfee355:- G26:12a39105:e1faa133 G31:b457d23b:- N7:d8bb88a8:e1faa133", "d": "2026-12-18", "f": "unit", "k": "f005041668a62100", "l": "swift", "p": "Sources/RcloneClientLive/Models/Wire.swift", "x": 3}
+{"c": "N1:288099c5:e1faa133", "d": "2026-12-18", "f": "decl", "k": "c644c6b912691830", "l": "swift", "p": "Sources/RcloneClientLive/Models/Wire.swift", "x": 3}
+{"c": "G2:291775ba:- G20:3dfee355:- G26:12a39105:e1faa133 G30:3e45f1d7:e1faa133 G31:b457d23b:- N7:d8bb88a8:e1faa133", "d": "2026-12-18", "f": "unit", "k": "242ae7ba220a15c4", "l": "swift", "p": "Sources/RcloneClientLive/Models/Wire.swift", "x": 3}
+{"c": "G34:80d78a22:e1faa133", "d": "2026-12-18", "f": "body", "k": "79256e24299f9485", "l": "swift", "p": "Sources/RcloneClientLive/Models/Wire.swift", "x": 3}
+{"c": "N1:288099c5:e1faa133", "d": "2026-12-18", "f": "decl", "k": "48322254e195e8c0", "l": "swift", "p": "Sources/RcloneClientLive/Models/Wire.swift", "x": 3}
+{"c": "N1:288099c5:e1faa133", "d": "2026-12-18", "f": "decl", "k": "341c97086f0464cd", "l": "swift", "p": "Sources/RcloneClientLive/Models/Wire.swift", "x": 3}
+{"c": "C2:0ff47188:- C4:3dca246b:e1faa133", "d": "2026-12-18", "f": "body", "k": "4ff049d7ab75b82d", "l": "swift", "p": "Sources/RcloneClientLive/Models/Wire.swift", "x": 3}
+{"c": "N1:288099c5:e1faa133", "d": "2026-12-18", "f": "decl", "k": "4ba8029a9bab3fb5", "l": "swift", "p": "Sources/RcloneClientLive/Sessions/Engine.swift", "x": 3}
+{"c": "G8:774053fa:e1faa133", "d": "2026-12-18", "f": "file", "k": "4635e120ee65bbc1", "l": "swift", "p": "Sources/RcloneClientLive/Sessions/Engine.swift", "x": 3}
+{"c": "N1:288099c5:e1faa133", "d": "2026-12-18", "f": "decl", "k": "f804e045f619e872", "l": "swift", "p": "Sources/RcloneClientLive/Sessions/Engine.swift", "x": 3}
+{"c": "G2:291775ba:- G20:3dfee355:- G26:12a39105:e1faa133 G30:3e45f1d7:e1faa133 G31:b457d23b:- N7:d8bb88a8:e1faa133", "d": "2026-12-18", "f": "unit", "k": "c92c535f2ff432af", "l": "swift", "p": "Sources/RcloneClientLive/Sessions/Engine.swift", "x": 3}
+{"c": "G34:80d78a22:e1faa133", "d": "2026-12-18", "f": "body", "k": "dec1b95c80c0247a", "l": "swift", "p": "Sources/RcloneClientLive/Sessions/Engine.swift", "x": 3}
+{"c": "N1:288099c5:e1faa133", "d": "2026-12-18", "f": "decl", "k": "34594151f546be12", "l": "swift", "p": "Sources/RcloneClientLive/Sessions/Engine.swift", "x": 3}
+{"c": "G2:291775ba:- G20:3dfee355:- G26:12a39105:e1faa133 G30:3e45f1d7:e1faa133 G31:b457d23b:- N7:d8bb88a8:e1faa133", "d": "2026-12-18", "f": "unit", "k": "e98ee7ece55f56d5", "l": "swift", "p": "Sources/RcloneClientLive/Sessions/Engine.swift", "x": 3}
+{"c": "G34:80d78a22:e1faa133", "d": "2026-12-18", "f": "body", "k": "4d4042cf241f857a", "l": "swift", "p": "Sources/RcloneClientLive/Sessions/Engine.swift", "x": 3}
+{"c": "N1:288099c5:e1faa133", "d": "2026-12-18", "f": "decl", "k": "564f2fac8eb7767b", "l": "swift", "p": "Sources/RcloneClientLive/Sessions/Engine.swift", "x": 3}
+{"c": "G2:291775ba:- G20:3dfee355:- G26:12a39105:e1faa133 G30:3e45f1d7:e1faa133 G31:b457d23b:- N7:d8bb88a8:e1faa133", "d": "2026-12-18", "f": "unit", "k": "2ba6dbc39b07def9", "l": "swift", "p": "Sources/RcloneClientLive/Sessions/Engine.swift", "x": 3}
+{"c": "G34:80d78a22:e1faa133", "d": "2026-12-18", "f": "body", "k": "f5f2d73323f8cbfd", "l": "swift", "p": "Sources/RcloneClientLive/Sessions/Engine.swift", "x": 3}
+{"c": "N1:288099c5:e1faa133", "d": "2026-12-18", "f": "decl", "k": "7d7804b3702ba479", "l": "swift", "p": "Sources/RcloneClientLive/Sessions/Engine.swift", "x": 3}
+{"c": "G2:291775ba:- G20:3dfee355:- G26:12a39105:e1faa133 G31:b457d23b:- N7:d8bb88a8:e1faa133", "d": "2026-12-18", "f": "unit", "k": "a06302ce704a2876", "l": "swift", "p": "Sources/RcloneClientLive/Sessions/Engine.swift", "x": 3}
+{"c": "C2:0ff47188:- C4:3dca246b:e1faa133", "d": "2026-12-18", "f": "body", "k": "c6dc2913a87486e8", "l": "swift", "p": "Sources/RcloneClientLive/Sessions/Engine.swift", "x": 3}
+{"c": "G3:3f86759f:e1faa133", "d": "2026-12-18", "f": "unit", "k": "fea375dd5fca9b3d", "l": "swift", "p": "Tests/RcloneClientTests/WireTests.swift", "x": 3}
+{"c": "N1:288099c5:e1faa133", "d": "2026-12-18", "f": "decl", "k": "9e37337d60fb669c", "l": "swift", "p": "Tests/RcloneClientTests/WireTests.swift", "x": 3}
+{"c": "G3:3f86759f:e1faa133", "d": "2026-12-18", "f": "unit", "k": "50d3e96d8c247626", "l": "swift", "p": "Tests/RcloneClientTests/WireTests.swift", "x": 3}
+{"c": "N1:288099c5:e1faa133", "d": "2026-12-18", "f": "decl", "k": "f008652d7f0c5545", "l": "swift", "p": "Tests/RcloneClientTests/WireTests.swift", "x": 3}
+{"c": "N1:288099c5:e1faa133", "d": "2026-12-18", "f": "decl", "k": "28fb5f1ceffe56c9", "l": "swift", "p": "Tests/RcloneClientTests/WireTests.swift", "x": 3}
+{"c": "G3:3f86759f:e1faa133", "d": "2026-12-18", "f": "unit", "k": "1902a97b811b5112", "l": "swift", "p": "Tests/RcloneClientTests/WireTests.swift", "x": 3}
+{"c": "N1:288099c5:e1faa133", "d": "2026-12-18", "f": "decl", "k": "872e33f3c39b8795", "l": "swift", "p": "Tests/RcloneClientTests/WireTests.swift", "x": 3}

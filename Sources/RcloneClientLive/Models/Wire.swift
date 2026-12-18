@@ -74,14 +74,50 @@ struct CopyFileRequest: Encodable {
     }
 
     init(
-        file: URL,
-        destination: RcloneClient.Destination
+        from source: Place,
+        to destination: Place
     ) {
-        srcFs = file.deletingLastPathComponent().path
-        srcRemote = file.lastPathComponent
-        dstFs = "\(destination.remote.rawValue):\(destination.folder)"
-        dstRemote = destination.fileName
+        srcFs = source.fs
+        srcRemote = source.remote
+        dstFs = destination.fs
+        dstRemote = destination.remote
     }
+}
+
+/// One end of a copy: the file system rclone opens, and the file's path inside it.
+struct Place: Equatable {
+    let fs: String
+    let remote: String
+
+    init(file: URL) {
+        fs = file.deletingLastPathComponent().path
+        remote = file.lastPathComponent
+    }
+
+    init(_ destination: RcloneClient.Destination) {
+        fs = "\(destination.remote.rawValue):\(destination.folder)"
+        remote = destination.fileName
+    }
+
+    /// `destination` through an on-the-fly crypt remote over its remote's root, so the folders on the way
+    /// keep their names and only the file is encrypted. The remote is quoted because it ends in a colon.
+    init(
+        _ destination: RcloneClient.Destination,
+        encryptedWithObscured password: String
+    ) {
+        let crypt =
+            ":crypt,remote='\(destination.remote.rawValue):',password=\(password),directory_name_encryption=false"
+        fs = "\(crypt):\(destination.folder)"
+        remote = destination.fileName
+    }
+}
+
+struct ObscureRequest: Encodable {
+    let clear: String
+}
+
+struct ObscureReply: Decodable {
+    let obscured: String
 }
 
 struct JobReply: Decodable {

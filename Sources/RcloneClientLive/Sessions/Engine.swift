@@ -3,6 +3,12 @@ import Rclone
 import RcloneClient
 
 actor Engine {
+    /// A file going up to a remote, or coming down from one.
+    enum Copy: Sendable {
+        case upload(URL, to: RcloneClient.Destination)
+        case download(RcloneClient.Destination, to: URL)
+    }
+
     private var isStarted = false
     private let pollInterval: Duration = .milliseconds(500)
     private let succeeded: Int32 = 200
@@ -32,12 +38,9 @@ actor Engine {
         return (reply.remotes ?? []).map(RcloneClient.Remote.Name.init(rawValue:))
     }
 
-    nonisolated func upload(
-        _ file: URL,
-        to destination: RcloneClient.Destination
-    ) -> AsyncThrowingStream<RcloneClient.Transfer, any Error> {
+    nonisolated func copy(_ copy: Copy) -> AsyncThrowingStream<RcloneClient.Transfer, any Error> {
         AsyncThrowingStream { continuation in
-            let task = Task { await self.follow(file, to: destination, into: continuation) }
+            let task = Task { await self.follow(copy, into: continuation) }
             continuation.onTermination = { _ in task.cancel() }
         }
     }
@@ -62,13 +65,12 @@ actor Engine {
     }
 
     private func follow(
-        _ file: URL,
-        to destination: RcloneClient.Destination,
+        _ copy: Copy,
         into continuation: AsyncThrowingStream<RcloneClient.Transfer, any Error>.Continuation
     ) async {
         let job: JobReply
         do {
-            job = try call("operations/copyfile", CopyFileRequest(file: file, destination: destination))
+            job = try call("operations/copyfile", request(for: copy))
         } catch {
             continuation.finish(throwing: error)
             return
@@ -81,6 +83,23 @@ actor Engine {
             cancel(id)
             continuation.finish(throwing: error)
         }
+    }
+
+    private func request(for copy: Copy) throws -> CopyFileRequest {
+        switch copy {
+            case let .upload(file, destination):
+                try CopyFileRequest(from: Place(file: file), to: place(of: destination))
+            case let .download(source, file):
+                try CopyFileRequest(from: place(of: source), to: Place(file: file))
+        }
+    }
+
+    /// Where `destination` is for rclone; an encrypted one is seen through rclone's crypt backend, whose
+    /// password rclone takes only obscured.
+    private func place(of destination: RcloneClient.Destination) throws -> Place {
+        guard let encryption = destination.encryption else { return Place(destination) }
+        let reply: ObscureReply = try call("core/obscure", ObscureRequest(clear: encryption.password))
+        return Place(destination, encryptedWithObscured: reply.obscured)
     }
 
     private func report(
