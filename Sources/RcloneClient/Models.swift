@@ -38,17 +38,25 @@ extension RcloneClient {
         public var sentBytes: Int64
         public var totalBytes: Int64
         public var isFinished: Bool
+        /// The current speed, a moving average rclone keeps; 0 before the first bytes go.
+        public var bytesPerSecond: Double
+        /// rclone's estimate of the time left; nil while it cannot tell.
+        public var secondsLeft: Double?
 
         public init(
             id: ID,
             sentBytes: Int64,
             totalBytes: Int64,
-            isFinished: Bool
+            isFinished: Bool,
+            bytesPerSecond: Double = 0,
+            secondsLeft: Double? = nil
         ) {
             self.id = id
             self.sentBytes = sentBytes
             self.totalBytes = totalBytes
             self.isFinished = isFinished
+            self.bytesPerSecond = bytesPerSecond
+            self.secondsLeft = secondsLeft
         }
 
         public var fractionCompleted: Double {

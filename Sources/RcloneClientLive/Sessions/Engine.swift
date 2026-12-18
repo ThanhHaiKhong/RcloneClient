@@ -87,7 +87,9 @@ actor Engine {
                     id: job,
                     sentBytes: stats.bytes,
                     totalBytes: stats.totalBytes,
-                    isFinished: status.finished
+                    isFinished: status.finished,
+                    bytesPerSecond: stats.bytesPerSecond,
+                    secondsLeft: stats.secondsLeft
                 )
             )
             guard status.finished else { continue }

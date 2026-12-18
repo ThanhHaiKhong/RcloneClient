@@ -109,6 +109,23 @@ struct StatsRequest: Encodable {
 struct StatsReply: Decodable {
     let bytes: Int64
     let totalBytes: Int64
+    let speed: Double?
+    let eta: Double?
+    let transferring: [Active]?
+
+    struct Active: Decodable {
+        let speedAvg: Double?
+        let eta: Double?
+    }
+
+    /// The file's current speed while it is sending, else the group's average.
+    var bytesPerSecond: Double {
+        transferring?.first?.speedAvg ?? speed ?? 0
+    }
+
+    var secondsLeft: Double? {
+        transferring?.first?.eta ?? eta
+    }
 }
 
 struct ErrorReply: Decodable {

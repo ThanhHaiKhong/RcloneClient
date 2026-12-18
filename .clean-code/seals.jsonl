@@ -136,3 +136,26 @@
 {"c": "N1:288099c5:e1faa133", "d": "2026-12-18", "f": "decl", "k": "010d3e43b6014fb7", "l": "swift", "p": "Tests/RcloneClientTests/WireTests.swift", "x": 3}
 {"c": "G3:3f86759f:e1faa133", "d": "2026-12-18", "f": "unit", "k": "d3c936baad1feb78", "l": "swift", "p": "Tests/RcloneClientTests/WireTests.swift", "x": 3}
 {"c": "N1:288099c5:e1faa133", "d": "2026-12-18", "f": "decl", "k": "d3c936baad1feb78", "l": "swift", "p": "Tests/RcloneClientTests/WireTests.swift", "x": 3}
+{"c": "N1:288099c5:e1faa133", "d": "2026-12-18", "f": "decl", "k": "944967054e16d3c0", "l": "swift", "p": "Sources/RcloneClient/Models.swift", "x": 3}
+{"c": "C2:0ff47188:- C4:3dca246b:e1faa133", "d": "2026-12-18", "f": "body", "k": "b6e231ab04716a3b", "l": "swift", "p": "Sources/RcloneClient/Models.swift", "x": 3}
+{"c": "G8:774053fa:e1faa133", "d": "2026-12-18", "f": "file", "k": "999a346b1db49902", "l": "swift", "p": "Sources/RcloneClient/Models.swift", "x": 3}
+{"c": "G2:291775ba:- G20:3dfee355:- G26:12a39105:e1faa133 G30:3e45f1d7:e1faa133 G31:b457d23b:- N7:d8bb88a8:e1faa133", "d": "2026-12-18", "f": "unit", "k": "a11d99a2280bb794", "l": "swift", "p": "Sources/RcloneClient/Models.swift", "x": 3}
+{"c": "G34:80d78a22:e1faa133", "d": "2026-12-18", "f": "body", "k": "9f0869471719e6b5", "l": "swift", "p": "Sources/RcloneClient/Models.swift", "x": 3}
+{"c": "N1:288099c5:e1faa133", "d": "2026-12-18", "f": "decl", "k": "97016c18a54b61bd", "l": "swift", "p": "Sources/RcloneClient/Models.swift", "x": 3}
+{"c": "C2:0ff47188:- C4:3dca246b:e1faa133", "d": "2026-12-18", "f": "body", "k": "d8a11ce583b828cb", "l": "swift", "p": "Sources/RcloneClient/Models.swift", "x": 3}
+{"c": "C2:0ff47188:- C4:3dca246b:e1faa133", "d": "2026-12-18", "f": "body", "k": "16ead242937db090", "l": "swift", "p": "Sources/RcloneClient/Models.swift", "x": 3}
+{"c": "N1:288099c5:e1faa133", "d": "2026-12-18", "f": "decl", "k": "77817a7cb41a1883", "l": "swift", "p": "Sources/RcloneClientLive/Models/Wire.swift", "x": 3}
+{"c": "C2:0ff47188:- C4:3dca246b:e1faa133", "d": "2026-12-18", "f": "body", "k": "3f7001c01bc6ba67", "l": "swift", "p": "Sources/RcloneClientLive/Models/Wire.swift", "x": 3}
+{"c": "G8:774053fa:e1faa133", "d": "2026-12-18", "f": "file", "k": "541af9da6b3e9b5d", "l": "swift", "p": "Sources/RcloneClientLive/Models/Wire.swift", "x": 3}
+{"c": "N1:288099c5:e1faa133", "d": "2026-12-18", "f": "decl", "k": "8140684f4347b265", "l": "swift", "p": "Sources/RcloneClientLive/Models/Wire.swift", "x": 3}
+{"c": "G2:291775ba:- G20:3dfee355:- G26:12a39105:e1faa133 G3:3f86759f:e1faa133 G31:b457d23b:-", "d": "2026-12-18", "f": "unit", "k": "b76b812a94e550cb", "l": "swift", "p": "Sources/RcloneClientLive/Models/Wire.swift", "x": 3}
+{"c": "N1:288099c5:e1faa133", "d": "2026-12-18", "f": "decl", "k": "18eaf60c2acaa36c", "l": "swift", "p": "Sources/RcloneClientLive/Models/Wire.swift", "x": 3}
+{"c": "G2:291775ba:- G20:3dfee355:- G26:12a39105:e1faa133 G3:3f86759f:e1faa133 G31:b457d23b:-", "d": "2026-12-18", "f": "unit", "k": "a87c89999248c228", "l": "swift", "p": "Sources/RcloneClientLive/Models/Wire.swift", "x": 3}
+{"c": "N1:288099c5:e1faa133", "d": "2026-12-18", "f": "decl", "k": "e60e0a7b804932a3", "l": "swift", "p": "Sources/RcloneClientLive/Models/Wire.swift", "x": 3}
+{"c": "G2:291775ba:- G20:3dfee355:- G26:12a39105:e1faa133 G30:3e45f1d7:e1faa133 G31:b457d23b:- N7:d8bb88a8:e1faa133", "d": "2026-12-18", "f": "unit", "k": "0492ebf4c694c9ad", "l": "swift", "p": "Sources/RcloneClientLive/Sessions/Engine.swift", "x": 3}
+{"c": "G34:80d78a22:e1faa133", "d": "2026-12-18", "f": "body", "k": "00c2b8a8218271ed", "l": "swift", "p": "Sources/RcloneClientLive/Sessions/Engine.swift", "x": 3}
+{"c": "G8:774053fa:e1faa133", "d": "2026-12-18", "f": "file", "k": "2d4a026c30fc32e8", "l": "swift", "p": "Sources/RcloneClientLive/Sessions/Engine.swift", "x": 3}
+{"c": "G3:3f86759f:e1faa133", "d": "2026-12-18", "f": "unit", "k": "1eeea39d60715793", "l": "swift", "p": "Tests/RcloneClientTests/WireTests.swift", "x": 3}
+{"c": "N1:288099c5:e1faa133", "d": "2026-12-18", "f": "decl", "k": "c682878b58b8f34e", "l": "swift", "p": "Tests/RcloneClientTests/WireTests.swift", "x": 3}
+{"c": "N1:288099c5:e1faa133", "d": "2026-12-18", "f": "decl", "k": "12679c1239f1381e", "l": "swift", "p": "Tests/RcloneClientTests/WireTests.swift", "x": 3}
+{"c": "N1:288099c5:e1faa133", "d": "2026-12-18", "f": "decl", "k": "2156e82bfce7d32d", "l": "swift", "p": "Tests/RcloneClientTests/WireTests.swift", "x": 3}

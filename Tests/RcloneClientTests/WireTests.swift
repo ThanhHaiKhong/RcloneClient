@@ -53,4 +53,31 @@ struct WireTests {
 
         #expect(body["group"] as? String == "job/42")
     }
+
+    @Test func aSendingFileGivesItsCurrentSpeedAndTimeLeft() throws {
+        let sending = #"""
+            {"bytes":50,"totalBytes":100,"speed":10,"eta":9,"transferring":[{"speedAvg":25,"eta":2}]}
+            """#
+
+        let reply = try JSONDecoder().decode(StatsReply.self, from: Data(sending.utf8))
+
+        #expect(reply.bytesPerSecond == 25)
+        #expect(reply.secondsLeft == 2)
+    }
+
+    @Test func withNoFileSendingTheGroupsAverageStands() throws {
+        let between = #"{"bytes":100,"totalBytes":100,"speed":10,"eta":null}"#
+
+        let reply = try JSONDecoder().decode(StatsReply.self, from: Data(between.utf8))
+
+        #expect(reply.bytesPerSecond == 10)
+        #expect(reply.secondsLeft == nil)
+    }
+
+    @Test func statsBeforeAnyByteHaveNoSpeed() throws {
+        let reply = try JSONDecoder().decode(StatsReply.self, from: Data(#"{"bytes":0,"totalBytes":0}"#.utf8))
+
+        #expect(reply.bytesPerSecond == 0)
+        #expect(reply.secondsLeft == nil)
+    }
 }

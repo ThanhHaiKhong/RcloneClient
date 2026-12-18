@@ -55,7 +55,7 @@ as another parameter.
 | `createRemote(_:)` | `config/create`, non-interactive. |
 | `deleteRemote(_:)` | `config/delete`. |
 | `remotes()` | `config/listremotes`. |
-| `upload(_ file: URL, _ destination:)` | `operations/copyfile` as an async job; yields a `Transfer` about every half second from `job/status` and the job's own `core/stats` group, and stops the job when the stream is cancelled. |
+| `upload(_ file: URL, _ destination:)` | `operations/copyfile` as an async job; yields a `Transfer` about every half second from `job/status` and the job's own `core/stats` group (bytes sent and total, the current speed and the time left), and stops the job when the stream is cancelled. |
 | `cancel(_:)` | `job/stop`. |
 
 The engine runs inside the app's process: a transfer pauses while iOS suspends the app.
