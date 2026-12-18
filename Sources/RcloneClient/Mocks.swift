@@ -16,6 +16,7 @@ extension RcloneClient: TestDependencyKey {
 private enum MockConstants {
     static let stepDelay: Duration = .milliseconds(100)
     static let fileBytes: Int64 = 4_000_000
+    static let folderNames = ["CAPTUREs", "Photos"]
 }
 
 extension RcloneClient {
@@ -47,7 +48,9 @@ extension RcloneClient {
                 continuation.onTermination = { _ in task.cancel() }
             }
         },
-        cancel: { _ in }
+        cancel: { _ in },
+        folders: { parent in MockConstants.folderNames.map(parent.appending) },
+        makeFolder: { _ in }
     )
 
     public static let noop = Self(
@@ -56,6 +59,8 @@ extension RcloneClient {
         deleteRemote: { _ in },
         remotes: { [] },
         upload: { _, _ in AsyncThrowingStream { _ in } },
-        cancel: { _ in }
+        cancel: { _ in },
+        folders: { _ in [] },
+        makeFolder: { _ in }
     )
 }

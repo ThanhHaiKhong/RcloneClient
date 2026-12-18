@@ -74,6 +74,63 @@ struct WireTests {
         #expect(reply.secondsLeft == nil)
     }
 
+    @Test func aListingAsksForTheFoldersOfOnePlace() throws {
+        let parent = RcloneClient.Folder(remote: "gdrive", path: "Photos/2026")
+
+        let body = try json(ListFoldersRequest(parent))
+        let options = try #require(body["opt"] as? [String: Any])
+
+        #expect(body["fs"] as? String == "gdrive:")
+        #expect(body["remote"] as? String == "Photos/2026")
+        #expect(options["dirsOnly"] as? Bool == true)
+        #expect(options["recurse"] == nil)
+    }
+
+    @Test func aListingKeepsOnlyFoldersByNameUnderTheirParent() throws {
+        let listed = #"""
+            {"list":[
+                {"Name":"b.jpg","IsDir":false},
+                {"Name":"Trips","IsDir":true},
+                {"Name":"2026 10","IsDir":true},
+                {"Name":"2026 9","IsDir":true}
+            ]}
+            """#
+        let parent = RcloneClient.Folder(remote: "dropbox", path: "Photos")
+
+        let folders = try JSONDecoder().decode(ListReply.self, from: Data(listed.utf8)).folders(in: parent)
+
+        #expect(folders.map(\.path) == ["Photos/2026 9", "Photos/2026 10", "Photos/Trips"])
+        #expect(folders.map(\.name) == ["2026 9", "2026 10", "Trips"])
+    }
+
+    @Test func theRootListsItsFoldersWithoutALeadingSlash() throws {
+        let root = RcloneClient.Folder(remote: "gdrive", path: "")
+
+        let folders = try JSONDecoder().decode(
+            ListReply.self,
+            from: Data(#"{"list":[{"Name":"CAPTUREs","IsDir":true}]}"#.utf8)
+        )
+        .folders(in: root)
+
+        #expect(root.isRoot)
+        #expect(root.name.isEmpty)
+        #expect(folders.map(\.path) == ["CAPTUREs"])
+    }
+
+    @Test func anEmptyFolderListsNothing() throws {
+        let folders = try JSONDecoder().decode(ListReply.self, from: Data(#"{"list":[]}"#.utf8))
+            .folders(in: RcloneClient.Folder(remote: "gdrive", path: "CAPTUREs"))
+
+        #expect(folders.isEmpty)
+    }
+
+    @Test func aFolderIsMadeAtItsPathOnItsRemote() throws {
+        let body = try json(FolderRequest(RcloneClient.Folder(remote: "dropbox", path: "Photos/Trips")))
+
+        #expect(body["fs"] as? String == "dropbox:")
+        #expect(body["remote"] as? String == "Photos/Trips")
+    }
+
     @Test func statsBeforeAnyByteHaveNoSpeed() throws {
         let reply = try JSONDecoder().decode(StatsReply.self, from: Data(#"{"bytes":0,"totalBytes":0}"#.utf8))
 

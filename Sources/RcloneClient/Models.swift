@@ -33,6 +33,34 @@ extension RcloneClient {
         }
     }
 
+    /// A folder on a remote, by its path from the remote's root; the root's path is empty.
+    public struct Folder: Sendable, Hashable {
+        public var remote: Remote.Name
+        public var path: String
+
+        public init(
+            remote: Remote.Name,
+            path: String
+        ) {
+            self.remote = remote
+            self.path = path
+        }
+
+        public var name: String {
+            path.split(separator: Self.separator).last.map(String.init) ?? ""
+        }
+
+        public var isRoot: Bool {
+            path.isEmpty
+        }
+
+        public func appending(_ name: String) -> Folder {
+            Folder(remote: remote, path: isRoot ? name : path + String(Self.separator) + name)
+        }
+
+        private static let separator: Character = "/"
+    }
+
     public struct Transfer: Sendable, Equatable {
         public var id: ID
         public var sentBytes: Int64

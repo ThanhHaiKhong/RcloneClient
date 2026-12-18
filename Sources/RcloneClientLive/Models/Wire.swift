@@ -128,6 +128,55 @@ struct StatsReply: Decodable {
     }
 }
 
+struct FolderRequest: Encodable {
+    let fs: String
+    let remote: String
+
+    init(_ folder: RcloneClient.Folder) {
+        fs = folder.remote.rawValue + ":"
+        remote = folder.path
+    }
+}
+
+struct ListFoldersRequest: Encodable {
+    let fs: String
+    let remote: String
+    let opt = Options()
+
+    struct Options: Encodable {
+        let dirsOnly = true
+        let noModTime = true
+        let noMimeType = true
+    }
+
+    init(_ parent: RcloneClient.Folder) {
+        let folder = FolderRequest(parent)
+        fs = folder.fs
+        remote = folder.remote
+    }
+}
+
+struct ListReply: Decodable {
+    let list: [Entry]
+
+    struct Entry: Decodable {
+        let name: String
+        let isDirectory: Bool
+
+        enum CodingKeys: String, CodingKey {
+            case name = "Name"
+            case isDirectory = "IsDir"
+        }
+    }
+
+    func folders(in parent: RcloneClient.Folder) -> [RcloneClient.Folder] {
+        list.filter(\.isDirectory)
+            .map(\.name)
+            .sorted { $0.localizedStandardCompare($1) == .orderedAscending }
+            .map(parent.appending)
+    }
+}
+
 struct ErrorReply: Decodable {
     let error: String
 }

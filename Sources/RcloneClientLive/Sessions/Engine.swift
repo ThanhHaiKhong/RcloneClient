@@ -46,6 +46,15 @@ actor Engine {
         _ = try? call("job/stop", JobRequest(jobid: transfer.rawValue)) as NoReply
     }
 
+    func folders(in parent: RcloneClient.Folder) throws -> [RcloneClient.Folder] {
+        let reply: ListReply = try call("operations/list", ListFoldersRequest(parent))
+        return reply.folders(in: parent)
+    }
+
+    func makeFolder(_ folder: RcloneClient.Folder) throws {
+        let _: NoReply = try call("operations/mkdir", FolderRequest(folder))
+    }
+
     private func initializeLibraryOnce() {
         if isStarted { return }
         RcloneInitialize()

@@ -13,7 +13,7 @@ The package ships two products:
 ## Installation
 
 ```swift
-.package(url: "https://github.com/ThanhHaiKhong/RcloneClient.git", from: "1.0.0"),
+.package(url: "https://github.com/ThanhHaiKhong/RcloneClient.git", from: "1.2.0"),
 ```
 
 Add `RcloneClient` to your feature targets and `RcloneClientLive` to your app target. Import
@@ -57,6 +57,11 @@ as another parameter.
 | `remotes()` | `config/listremotes`. |
 | `upload(_ file: URL, _ destination:)` | `operations/copyfile` as an async job; yields a `Transfer` about every half second from `job/status` and the job's own `core/stats` group (bytes sent and total, the current speed and the time left), and stops the job when the stream is cancelled. |
 | `cancel(_:)` | `job/stop`. |
+| `folders(_ parent:)` | `operations/list` with `dirsOnly`: the folders directly inside `parent`, sorted by name as Finder sorts them. |
+| `makeFolder(_:)` | `operations/mkdir`. |
+
+A `Folder` is a remote and a path from its root (`""` for the root); `appending(_:)` goes one level down.
+On Google Drive with the `drive.file` scope, a listing holds only the folders your app made.
 
 The engine runs inside the app's process: a transfer pauses while iOS suspends the app.
 

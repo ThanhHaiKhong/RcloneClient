@@ -15,4 +15,7 @@ public struct RcloneClient: Sendable {
             AsyncThrowingStream { $0.finish() }
         }
     public var cancel: @Sendable (_ transfer: Transfer.ID) async -> Void
+    /// The folders directly inside `parent`, by name.
+    public var folders: @Sendable (_ parent: Folder) async throws -> [Folder]
+    public var makeFolder: @Sendable (_ folder: Folder) async throws -> Void
 }
