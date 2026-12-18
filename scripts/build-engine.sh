@@ -40,7 +40,7 @@ slice() { # sdk clang-target dir
     go build -trimpath -buildvcs=false -ldflags "-s -w" -buildmode=c-archive \
       -o "$OUT/$3/librclone.a" .
   mv "$OUT/$3/librclone.h" "$OUT/$3/Headers/librclone.h"
-  printf 'module Rclone {\n    header "librclone.h"\n    link "resolv"\n    export *\n}\n' \
+  printf 'module Rclone {\n    header "librclone.h"\n    link "resolv"\n    link framework "CoreFoundation"\n    link framework "Security"\n    export *\n}\n' \
     > "$OUT/$3/Headers/module.modulemap"
 }
 

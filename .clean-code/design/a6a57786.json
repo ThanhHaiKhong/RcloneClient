@@ -1,0 +1,48 @@
+{
+  "path": "Tests/RcloneClientTests/WireTests.swift",
+  "history": [
+    {
+      "markers": 0,
+      "decls_digest": "d93aa4f7d092612f6eefce9e9d90192ddca00292f3caa83e18dfeddd5976d9ab"
+    }
+  ],
+  "decls": [
+    {
+      "kind": "struct",
+      "name": "WireTests",
+      "signature": "()"
+    },
+    {
+      "kind": "function",
+      "name": "json",
+      "signature": "(_ value: some Encodable)"
+    },
+    {
+      "kind": "function",
+      "name": "aCopyGoesFromTheFilesFolderToTheRemoteFolderAsAJob",
+      "signature": "()"
+    },
+    {
+      "kind": "function",
+      "name": "aRemoteIsCreatedWithoutQuestionsToTheUser",
+      "signature": "()"
+    },
+    {
+      "kind": "function",
+      "name": "aFinishedCreateAsksNothing",
+      "signature": "()"
+    },
+    {
+      "kind": "function",
+      "name": "aCreateThatStillWaitsNamesItsQuestion",
+      "signature": "()"
+    },
+    {
+      "kind": "function",
+      "name": "aJobsProgressIsReadFromItsOwnStatsGroup",
+      "signature": "()"
+    }
+  ],
+  "decls_digest": "d93aa4f7d092612f6eefce9e9d90192ddca00292f3caa83e18dfeddd5976d9ab",
+  "markers": 0
+}

@@ -1,0 +1,132 @@
+{
+  "path": "Sources/RcloneClientLive/Models/Wire.swift",
+  "history": [
+    {
+      "markers": 4,
+      "decls_digest": "a1e358f76fda9fc4e29d5804c18507fb1aa97067f5fa92c472db96f157eacaa9"
+    },
+    {
+      "markers": 0,
+      "decls_digest": "a1e358f76fda9fc4e29d5804c18507fb1aa97067f5fa92c472db96f157eacaa9"
+    }
+  ],
+  "decls": [
+    {
+      "kind": "struct",
+      "name": "SetPathRequest",
+      "signature": "()"
+    },
+    {
+      "kind": "struct",
+      "name": "CreateRemoteRequest",
+      "signature": "()"
+    },
+    {
+      "kind": "struct",
+      "name": "Options",
+      "signature": "()"
+    },
+    {
+      "kind": "function",
+      "name": "init",
+      "signature": "(_ remote: RcloneClient.Remote)"
+    },
+    {
+      "kind": "struct",
+      "name": "CreateRemoteReply",
+      "signature": "()"
+    },
+    {
+      "kind": "struct",
+      "name": "Question",
+      "signature": "()"
+    },
+    {
+      "kind": "enum",
+      "name": "CodingKeys",
+      "signature": "()"
+    },
+    {
+      "kind": "enum",
+      "name": "CodingKeys",
+      "signature": "()"
+    },
+    {
+      "kind": "function",
+      "name": "unansweredQuestion",
+      "signature": "()"
+    },
+    {
+      "kind": "struct",
+      "name": "NameRequest",
+      "signature": "()"
+    },
+    {
+      "kind": "struct",
+      "name": "NoInput",
+      "signature": "()"
+    },
+    {
+      "kind": "struct",
+      "name": "NoReply",
+      "signature": "()"
+    },
+    {
+      "kind": "struct",
+      "name": "RemotesReply",
+      "signature": "()"
+    },
+    {
+      "kind": "struct",
+      "name": "CopyFileRequest",
+      "signature": "()"
+    },
+    {
+      "kind": "enum",
+      "name": "CodingKeys",
+      "signature": "()"
+    },
+    {
+      "kind": "function",
+      "name": "init",
+      "signature": "(file: URL, destination: RcloneClient.Destination)"
+    },
+    {
+      "kind": "struct",
+      "name": "JobReply",
+      "signature": "()"
+    },
+    {
+      "kind": "struct",
+      "name": "JobRequest",
+      "signature": "()"
+    },
+    {
+      "kind": "struct",
+      "name": "JobStatusReply",
+      "signature": "()"
+    },
+    {
+      "kind": "struct",
+      "name": "StatsRequest",
+      "signature": "()"
+    },
+    {
+      "kind": "function",
+      "name": "init",
+      "signature": "(job: RcloneClient.Transfer.ID)"
+    },
+    {
+      "kind": "struct",
+      "name": "StatsReply",
+      "signature": "()"
+    },
+    {
+      "kind": "struct",
+      "name": "ErrorReply",
+      "signature": "()"
+    }
+  ],
+  "decls_digest": "a1e358f76fda9fc4e29d5804c18507fb1aa97067f5fa92c472db96f157eacaa9",
+  "markers": 0
+}

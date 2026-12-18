@@ -1,0 +1,114 @@
+import Foundation
+
+extension RcloneClient {
+    public struct Remote: Sendable, Equatable {
+        public var name: Name
+        public var kind: Kind
+        public var parameters: [String: String]
+
+        public init(
+            name: Name,
+            kind: Kind,
+            parameters: [String: String]
+        ) {
+            self.name = name
+            self.kind = kind
+            self.parameters = parameters
+        }
+    }
+
+    public struct Destination: Sendable, Equatable {
+        public var remote: Remote.Name
+        public var folder: String
+        public var fileName: String
+
+        public init(
+            remote: Remote.Name,
+            folder: String,
+            fileName: String
+        ) {
+            self.remote = remote
+            self.folder = folder
+            self.fileName = fileName
+        }
+    }
+
+    public struct Transfer: Sendable, Equatable {
+        public var id: ID
+        public var sentBytes: Int64
+        public var totalBytes: Int64
+        public var isFinished: Bool
+
+        public init(
+            id: ID,
+            sentBytes: Int64,
+            totalBytes: Int64,
+            isFinished: Bool
+        ) {
+            self.id = id
+            self.sentBytes = sentBytes
+            self.totalBytes = totalBytes
+            self.isFinished = isFinished
+        }
+
+        public var fractionCompleted: Double {
+            guard totalBytes > 0 else { return isFinished ? 1 : 0 }
+            return min(Double(sentBytes) / Double(totalBytes), 1)
+        }
+    }
+
+    public enum Error: Swift.Error, Sendable, Equatable, LocalizedError {
+        case notStarted
+        case rpc(status: Int, message: String)
+        case unanswered(question: String)
+        case transferFailed(message: String)
+
+        public var errorDescription: String? {
+            switch self {
+                case .notStarted:
+                    "rclone has not been started."
+                case let .rpc(status, message):
+                    "rclone answered \(status): \(message)"
+                case let .unanswered(question):
+                    "rclone still asks \(question) before the remote is complete."
+                case let .transferFailed(message):
+                    "The transfer failed: \(message)"
+            }
+        }
+    }
+}
+
+extension RcloneClient.Remote {
+    public struct Name: RawRepresentable, Hashable, Sendable, ExpressibleByStringLiteral {
+        public var rawValue: String
+
+        public init(rawValue: String) {
+            self.rawValue = rawValue
+        }
+
+        public init(stringLiteral value: String) {
+            self.init(rawValue: value)
+        }
+    }
+
+    public struct Kind: RawRepresentable, Hashable, Sendable {
+        public var rawValue: String
+
+        public init(rawValue: String) {
+            self.rawValue = rawValue
+        }
+
+        public static let drive = Kind(rawValue: "drive")
+        public static let dropbox = Kind(rawValue: "dropbox")
+    }
+}
+
+extension RcloneClient.Transfer {
+    public struct ID: RawRepresentable, Hashable, Sendable {
+        public var rawValue: Int
+
+        public init(rawValue: Int) {
+            self.rawValue = rawValue
+        }
+    }
+}

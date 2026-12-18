@@ -1,0 +1,82 @@
+{
+  "path": "Sources/RcloneClientLive/Sessions/Engine.swift",
+  "history": [
+    {
+      "markers": 10,
+      "decls_digest": "873bcd215a54dbc325ef8c9497d911694f176357ce699a8b57b2b206bef3fef2"
+    },
+    {
+      "markers": 0,
+      "decls_digest": "ef4ec3b8a5909bb87ceca820826d3a4785bf2c9aa37ea7d01d10928e3b54d8d7"
+    }
+  ],
+  "decls": [
+    {
+      "kind": "class",
+      "name": "Engine",
+      "signature": "()"
+    },
+    {
+      "kind": "function",
+      "name": "start",
+      "signature": "(configFile: URL)"
+    },
+    {
+      "kind": "function",
+      "name": "createRemote",
+      "signature": "(_ remote: RcloneClient.Remote)"
+    },
+    {
+      "kind": "function",
+      "name": "deleteRemote",
+      "signature": "(_ name: RcloneClient.Remote.Name)"
+    },
+    {
+      "kind": "function",
+      "name": "remotes",
+      "signature": "()"
+    },
+    {
+      "kind": "function",
+      "name": "upload",
+      "signature": "(_ file: URL, to destination: RcloneClient.Destination)"
+    },
+    {
+      "kind": "function",
+      "name": "cancel",
+      "signature": "(_ transfer: RcloneClient.Transfer.ID)"
+    },
+    {
+      "kind": "function",
+      "name": "initializeLibraryOnce",
+      "signature": "()"
+    },
+    {
+      "kind": "function",
+      "name": "follow",
+      "signature": "(_ file: URL, to destination: RcloneClient.Destination, into continuation: AsyncThrowingStream<RcloneClient.Transfer, any Error>.Continuation)"
+    },
+    {
+      "kind": "function",
+      "name": "report",
+      "signature": "(_ job: RcloneClient.Transfer.ID, into continuation: AsyncThrowingStream<RcloneClient.Transfer, any Error>.Continuation)"
+    },
+    {
+      "kind": "function",
+      "name": "call",
+      "signature": "(_ method: String, _ input: some Encodable)"
+    },
+    {
+      "kind": "function",
+      "name": "send",
+      "signature": "(_ method: String, _ input: Data)"
+    },
+    {
+      "kind": "function",
+      "name": "message",
+      "signature": "(in output: Data)"
+    }
+  ],
+  "decls_digest": "ef4ec3b8a5909bb87ceca820826d3a4785bf2c9aa37ea7d01d10928e3b54d8d7",
+  "markers": 0
+}

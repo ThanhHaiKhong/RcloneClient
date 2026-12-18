@@ -1,0 +1,43 @@
+{
+  "path": "Tests/RcloneClientTests/TransferTests.swift",
+  "history": [
+    {
+      "markers": 0,
+      "decls_digest": "4a44a6343e3bcc382c3ca95c302117439c255b7a79fc98de7440b7911452d2f6"
+    }
+  ],
+  "decls": [
+    {
+      "kind": "struct",
+      "name": "TransferTests",
+      "signature": "()"
+    },
+    {
+      "kind": "function",
+      "name": "transfer",
+      "signature": "(sent: Int64, total: Int64, isFinished: Bool = false)"
+    },
+    {
+      "kind": "function",
+      "name": "aTransferWithNoSizeYetHasNotStarted",
+      "signature": "()"
+    },
+    {
+      "kind": "function",
+      "name": "aFinishedTransferWithNoSizeIsComplete",
+      "signature": "()"
+    },
+    {
+      "kind": "function",
+      "name": "halfTheBytesIsHalfway",
+      "signature": "()"
+    },
+    {
+      "kind": "function",
+      "name": "moreBytesThanTheTotalStopsAtComplete",
+      "signature": "()"
+    }
+  ],
+  "decls_digest": "4a44a6343e3bcc382c3ca95c302117439c255b7a79fc98de7440b7911452d2f6",
+  "markers": 0
+}

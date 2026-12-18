@@ -1,0 +1,23 @@
+{
+  "path": "Tests/RcloneClientTests/MockTests.swift",
+  "history": [
+    {
+      "markers": 0,
+      "decls_digest": "e1831f0689da2483ae8cda5ec0576886e43665688d190628ceb0a73d2cc77035"
+    }
+  ],
+  "decls": [
+    {
+      "kind": "struct",
+      "name": "MockTests",
+      "signature": "()"
+    },
+    {
+      "kind": "function",
+      "name": "theHappyUploadEndsFinishedAndComplete",
+      "signature": "()"
+    }
+  ],
+  "decls_digest": "e1831f0689da2483ae8cda5ec0576886e43665688d190628ceb0a73d2cc77035",
+  "markers": 0
+}

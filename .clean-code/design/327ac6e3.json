@@ -1,0 +1,28 @@
+{
+  "path": "Sources/RcloneClientLive/Live.swift",
+  "history": [
+    {
+      "markers": 0,
+      "decls_digest": "8a050a4b0113f9cec4aa05cc6628a8c21507c80ab2a7229c4b8d77e314c2d719"
+    },
+    {
+      "markers": 0,
+      "decls_digest": "8a050a4b0113f9cec4aa05cc6628a8c21507c80ab2a7229c4b8d77e314c2d719",
+      "late": true
+    }
+  ],
+  "decls": [
+    {
+      "kind": "type",
+      "name": "RcloneClient",
+      "signature": "()"
+    },
+    {
+      "kind": "function",
+      "name": "liveValue",
+      "signature": "()"
+    }
+  ],
+  "decls_digest": "8a050a4b0113f9cec4aa05cc6628a8c21507c80ab2a7229c4b8d77e314c2d719",
+  "markers": 0
+}

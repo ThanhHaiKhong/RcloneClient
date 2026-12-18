@@ -1,0 +1,23 @@
+{
+  "path": "Sources/RcloneClient/Interface.swift",
+  "history": [
+    {
+      "markers": 0,
+      "decls_digest": "0b276672606b4701c8abf3f981d042f54cadc8f62a65fd35ba1a8d4759074ccd"
+    },
+    {
+      "markers": 0,
+      "decls_digest": "0b276672606b4701c8abf3f981d042f54cadc8f62a65fd35ba1a8d4759074ccd",
+      "late": true
+    }
+  ],
+  "decls": [
+    {
+      "kind": "struct",
+      "name": "RcloneClient",
+      "signature": "()"
+    }
+  ],
+  "decls_digest": "0b276672606b4701c8abf3f981d042f54cadc8f62a65fd35ba1a8d4759074ccd",
+  "markers": 0
+}

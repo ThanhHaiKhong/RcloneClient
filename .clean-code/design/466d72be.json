@@ -1,0 +1,42 @@
+{
+  "path": "Sources/RcloneClient/Mocks.swift",
+  "history": [
+    {
+      "markers": 1,
+      "decls_digest": "33cf60159a318315edb068b7dc99748a56c0b01a480c16a53fa85f1576c63234"
+    },
+    {
+      "markers": 0,
+      "decls_digest": "33cf60159a318315edb068b7dc99748a56c0b01a480c16a53fa85f1576c63234"
+    }
+  ],
+  "decls": [
+    {
+      "kind": "type",
+      "name": "DependencyValues",
+      "signature": "()"
+    },
+    {
+      "kind": "function",
+      "name": "rclone",
+      "signature": "()"
+    },
+    {
+      "kind": "type",
+      "name": "RcloneClient",
+      "signature": "()"
+    },
+    {
+      "kind": "enum",
+      "name": "MockConstants",
+      "signature": "()"
+    },
+    {
+      "kind": "type",
+      "name": "RcloneClient",
+      "signature": "()"
+    }
+  ],
+  "decls_digest": "33cf60159a318315edb068b7dc99748a56c0b01a480c16a53fa85f1576c63234",
+  "markers": 0
+}

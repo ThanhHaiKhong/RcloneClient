@@ -1,0 +1,112 @@
+{
+  "path": "Sources/RcloneClient/Models.swift",
+  "history": [
+    {
+      "markers": 9,
+      "decls_digest": "f9405984590da6ee19b7b3ee000234894e571eebffb962398614ee8fdc69236d"
+    },
+    {
+      "markers": 0,
+      "decls_digest": "f9405984590da6ee19b7b3ee000234894e571eebffb962398614ee8fdc69236d"
+    }
+  ],
+  "decls": [
+    {
+      "kind": "type",
+      "name": "RcloneClient",
+      "signature": "()"
+    },
+    {
+      "kind": "struct",
+      "name": "Remote",
+      "signature": "()"
+    },
+    {
+      "kind": "function",
+      "name": "init",
+      "signature": "(name: Name, kind: Kind, parameters: [String: String])"
+    },
+    {
+      "kind": "struct",
+      "name": "Destination",
+      "signature": "()"
+    },
+    {
+      "kind": "function",
+      "name": "init",
+      "signature": "(remote: Remote.Name, folder: String, fileName: String)"
+    },
+    {
+      "kind": "struct",
+      "name": "Transfer",
+      "signature": "()"
+    },
+    {
+      "kind": "function",
+      "name": "init",
+      "signature": "(id: ID, sentBytes: Int64, totalBytes: Int64, isFinished: Bool)"
+    },
+    {
+      "kind": "function",
+      "name": "fractionCompleted",
+      "signature": "()"
+    },
+    {
+      "kind": "enum",
+      "name": "Error",
+      "signature": "()"
+    },
+    {
+      "kind": "function",
+      "name": "errorDescription",
+      "signature": "()"
+    },
+    {
+      "kind": "type",
+      "name": "RcloneClient",
+      "signature": "()"
+    },
+    {
+      "kind": "struct",
+      "name": "Name",
+      "signature": "()"
+    },
+    {
+      "kind": "function",
+      "name": "init",
+      "signature": "(rawValue: String)"
+    },
+    {
+      "kind": "function",
+      "name": "init",
+      "signature": "(stringLiteral value: String)"
+    },
+    {
+      "kind": "struct",
+      "name": "Kind",
+      "signature": "()"
+    },
+    {
+      "kind": "function",
+      "name": "init",
+      "signature": "(rawValue: String)"
+    },
+    {
+      "kind": "type",
+      "name": "RcloneClient",
+      "signature": "()"
+    },
+    {
+      "kind": "struct",
+      "name": "ID",
+      "signature": "()"
+    },
+    {
+      "kind": "function",
+      "name": "init",
+      "signature": "(rawValue: Int)"
+    }
+  ],
+  "decls_digest": "f9405984590da6ee19b7b3ee000234894e571eebffb962398614ee8fdc69236d",
+  "markers": 0
+}
