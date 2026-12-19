@@ -84,8 +84,8 @@ struct CopyFileRequest: Encodable {
     }
 }
 
-/// One end of a copy: the file system rclone opens, and the file's path inside it.
-struct Place: Equatable {
+/// One end of a copy, or a file or folder to list or delete: the file system rclone opens, and the path inside it.
+struct Place: Equatable, Encodable {
     let fs: String
     let remote: String
 
@@ -97,6 +97,11 @@ struct Place: Equatable {
     init(_ destination: RcloneClient.Destination) {
         fs = "\(destination.remote.rawValue):\(destination.folder)"
         remote = destination.fileName
+    }
+
+    init(_ folder: RcloneClient.Folder) {
+        fs = "\(folder.remote.rawValue):\(folder.path)"
+        remote = ""
     }
 
     /// `destination` through an on-the-fly crypt remote over its remote's root, so the folders on the way
@@ -128,7 +133,12 @@ struct JobRequest: Encodable {
     let jobid: Int
 }
 
-struct JobStatusReply: Decodable {
+/// What `job/status` says of a job, whatever else its reply carries.
+protocol JobStatus: Decodable {
+    var finished: Bool { get }
+}
+
+struct JobStatusReply: JobStatus {
     let finished: Bool
     let success: Bool
     let error: String
@@ -210,7 +220,7 @@ struct ListFilesRequest: Encodable {
     }
 }
 
-struct ListFilesStatus: Decodable {
+struct ListFilesStatus: JobStatus {
     let finished: Bool
     let success: Bool
     let error: String
@@ -253,6 +263,55 @@ struct ListReply: Decodable {
             .map(\.name)
             .sorted { $0.localizedStandardCompare($1) == .orderedAscending }
             .map(parent.appending)
+    }
+}
+
+struct MoveFolderRequest: Encodable {
+    let srcFs: String
+    let dstFs: String
+    let deleteEmptySrcDirs = true
+    let isAsync = true
+
+    enum CodingKeys: String, CodingKey {
+        case srcFs, dstFs, deleteEmptySrcDirs
+        case isAsync = "_async"
+    }
+
+    init(
+        from source: RcloneClient.Folder,
+        to destination: RcloneClient.Folder
+    ) {
+        srcFs = Place(source).fs
+        dstFs = Place(destination).fs
+    }
+}
+
+struct StatReply: Decodable {
+    let item: Item?
+
+    struct Item: Decodable {}
+
+    var exists: Bool {
+        item != nil
+    }
+}
+
+struct SpaceRequest: Encodable {
+    let fs: String
+
+    init(_ remote: RcloneClient.Remote.Name) {
+        fs = remote.rawValue + ":"
+    }
+}
+
+struct SpaceReply: Decodable {
+    let total: Int64?
+    let used: Int64?
+    let free: Int64?
+    let trashed: Int64?
+
+    var space: RcloneClient.Space {
+        .init(totalBytes: total, usedBytes: used, freeBytes: free, trashedBytes: trashed)
     }
 }
 

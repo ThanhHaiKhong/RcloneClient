@@ -210,6 +210,78 @@ struct WireTests {
         #expect(body["remote"] as? String == "Photos/Trips")
     }
 
+    @Test func aFileIsDeletedByItsFolderAndItsName() throws {
+        let file = RcloneClient.Destination(remote: "gdrive", folder: "CAPTUREs/Vault", fileName: "a.jpg")
+
+        let body = try json(Place(file))
+
+        #expect(body["fs"] as? String == "gdrive:CAPTUREs/Vault")
+        #expect(body["remote"] as? String == "a.jpg")
+        #expect(body.count == 2)
+    }
+
+    @Test func aFoldersFilesAreListedFromTheFolderItself() {
+        let place = Place(RcloneClient.Folder(remote: "dropbox", path: "CAPTUREs/Vault"))
+
+        #expect(place.fs == "dropbox:CAPTUREs/Vault")
+        #expect(place.remote.isEmpty)
+    }
+
+    @Test func aFolderMovesAsAJobThatRemovesTheFoldersItEmptied() throws {
+        let request = MoveFolderRequest(
+            from: RcloneClient.Folder(remote: "gdrive", path: "Photos/Trips"),
+            to: RcloneClient.Folder(remote: "gdrive", path: "Trips 2026")
+        )
+
+        let body = try json(request)
+
+        #expect(body["srcFs"] as? String == "gdrive:Photos/Trips")
+        #expect(body["dstFs"] as? String == "gdrive:Trips 2026")
+        #expect(body["deleteEmptySrcDirs"] as? Bool == true)
+        #expect(body["_async"] as? Bool == true)
+    }
+
+    @Test func aMissingFolderIsNotFoundAndAFoundOneExists() throws {
+        let missing = try JSONDecoder().decode(StatReply.self, from: Data(#"{"item":null}"#.utf8))
+        let found = try JSONDecoder().decode(
+            StatReply.self,
+            from: Data(#"{"item":{"Name":"Trips","IsDir":true}}"#.utf8)
+        )
+
+        #expect(missing.exists == false)
+        #expect(found.exists)
+    }
+
+    @Test func theRootFolderIsNeitherDeletedNorMoved() async {
+        let client = RcloneClient.liveValue
+        let root = RcloneClient.Folder(remote: "gdrive", path: "")
+        let folder = root.appending("CAPTUREs")
+
+        await #expect(throws: RcloneClient.Error.rootFolderCannotChange) { try await client.deleteFolder(root) }
+        await #expect(throws: RcloneClient.Error.rootFolderCannotChange) { try await client.moveFolder(root, folder) }
+        await #expect(throws: RcloneClient.Error.rootFolderCannotChange) { try await client.moveFolder(folder, root) }
+    }
+
+    @Test func spaceIsAskedOfTheRemotesRoot() throws {
+        let body = try json(SpaceRequest("dropbox"))
+
+        #expect(body["fs"] as? String == "dropbox:")
+    }
+
+    @Test func spaceKeepsEveryFigureTheCloudGives() throws {
+        let about = #"{"total":100,"used":40,"free":55,"trashed":5,"other":0}"#
+
+        let space = try JSONDecoder().decode(SpaceReply.self, from: Data(about.utf8)).space
+
+        #expect(space == RcloneClient.Space(totalBytes: 100, usedBytes: 40, freeBytes: 55, trashedBytes: 5))
+    }
+
+    @Test func spaceLeavesUnknownTheFiguresTheCloudDoesNotGive() throws {
+        let space = try JSONDecoder().decode(SpaceReply.self, from: Data(#"{"used":40}"#.utf8)).space
+
+        #expect(space == RcloneClient.Space(usedBytes: 40))
+    }
+
     @Test func statsBeforeAnyByteHaveNoSpeed() throws {
         let reply = try JSONDecoder().decode(StatsReply.self, from: Data(#"{"bytes":0,"totalBytes":0}"#.utf8))
 

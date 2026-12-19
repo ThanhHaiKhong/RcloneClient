@@ -17,6 +17,12 @@ private enum MockConstants {
     static let stepDelay: Duration = .milliseconds(100)
     static let fileBytes: Int64 = 4_000_000
     static let folderNames = ["CAPTUREs", "Photos"]
+    static let space = RcloneClient.Space(
+        totalBytes: 15_000_000_000,
+        usedBytes: 4_000_000_000,
+        freeBytes: 11_000_000_000,
+        trashedBytes: 0
+    )
 }
 
 extension RcloneClient {
@@ -28,9 +34,14 @@ extension RcloneClient {
         upload: { _, _ in sentFile() },
         download: { _, _ in sentFile() },
         cancel: { _ in },
+        deleteFile: { _ in },
         folders: { parent in MockConstants.folderNames.map(parent.appending) },
+        files: { _ in [RemoteFile(name: "Photo.jpg", size: MockConstants.fileBytes)] },
         encryptedFiles: { _, _ in [RemoteFile(name: "Backup.mov", size: MockConstants.fileBytes)] },
-        makeFolder: { _ in }
+        makeFolder: { _ in },
+        deleteFolder: { _ in },
+        moveFolder: { _, _ in },
+        space: { _ in MockConstants.space }
     )
 
     public static let noop = Self(
@@ -41,9 +52,14 @@ extension RcloneClient {
         upload: { _, _ in AsyncThrowingStream { _ in } },
         download: { _, _ in AsyncThrowingStream { _ in } },
         cancel: { _ in },
+        deleteFile: { _ in },
         folders: { _ in [] },
+        files: { _ in [] },
         encryptedFiles: { _, _ in [] },
-        makeFolder: { _ in }
+        makeFolder: { _ in },
+        deleteFolder: { _ in },
+        moveFolder: { _, _ in },
+        space: { _ in Space() }
     )
 
     /// A file going in two halves, one step apart.

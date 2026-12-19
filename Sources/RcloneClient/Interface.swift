@@ -22,8 +22,17 @@ public struct RcloneClient: Sendable {
             AsyncThrowingStream { $0.finish() }
         }
     public var cancel: @Sendable (_ transfer: Transfer.ID) async -> Void
+    /// Deletes one file; an encrypted `file` is found by the name it was copied under.
+    public var deleteFile: @Sendable (_ file: Destination) async throws -> Void
     /// The folders directly inside `parent`, by name.
     public var folders: @Sendable (_ parent: Folder) async throws -> [Folder]
+    /// The files directly inside `folder`, under the names they are stored with.
+    public var files: @Sendable (_ folder: Folder) async throws -> [RemoteFile]
     public var encryptedFiles: @Sendable (_ folder: Folder, _ encryption: Encryption) async throws -> [RemoteFile]
     public var makeFolder: @Sendable (_ folder: Folder) async throws -> Void
+    /// Deletes `folder` and everything inside it.
+    public var deleteFolder: @Sendable (_ folder: Folder) async throws -> Void
+    /// Moves `folder` and everything inside it to `destination`, an existing destination taking in its contents.
+    public var moveFolder: @Sendable (_ folder: Folder, _ destination: Folder) async throws -> Void
+    public var space: @Sendable (_ remote: Remote.Name) async throws -> Space
 }

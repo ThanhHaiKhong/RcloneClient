@@ -94,6 +94,26 @@ extension RcloneClient {
         }
     }
 
+    /// A remote's storage in bytes, each figure nil when its cloud does not tell it.
+    public struct Space: Sendable, Equatable {
+        public var totalBytes: Int64?
+        public var usedBytes: Int64?
+        public var freeBytes: Int64?
+        public var trashedBytes: Int64?
+
+        public init(
+            totalBytes: Int64? = nil,
+            usedBytes: Int64? = nil,
+            freeBytes: Int64? = nil,
+            trashedBytes: Int64? = nil
+        ) {
+            self.totalBytes = totalBytes
+            self.usedBytes = usedBytes
+            self.freeBytes = freeBytes
+            self.trashedBytes = trashedBytes
+        }
+    }
+
     public struct Transfer: Sendable, Equatable {
         public var id: ID
         public var sentBytes: Int64
@@ -129,6 +149,7 @@ extension RcloneClient {
     public enum Error: Swift.Error, Sendable, Equatable, LocalizedError {
         case notStarted
         case unreadableEncryptedFolder
+        case rootFolderCannotChange
         case rpc(status: Int, message: String)
         case unanswered(question: String)
         case transferFailed(message: String)
@@ -137,6 +158,8 @@ extension RcloneClient {
             switch self {
                 case .unreadableEncryptedFolder:
                     "The folder contains files that cannot be read with this encryption key."
+                case .rootFolderCannotChange:
+                    "A remote's root folder cannot be deleted or moved."
                 case .notStarted:
                     "rclone has not been started."
                 case let .rpc(status, message):

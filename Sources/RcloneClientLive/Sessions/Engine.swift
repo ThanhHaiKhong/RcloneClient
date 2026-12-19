@@ -49,9 +49,17 @@ actor Engine {
         _ = try? call("job/stop", JobRequest(jobid: transfer.rawValue)) as NoReply
     }
 
+    func deleteFile(_ file: RcloneClient.Destination) throws {
+        let _: NoReply = try call("operations/deletefile", place(of: file))
+    }
+
     func folders(in parent: RcloneClient.Folder) throws -> [RcloneClient.Folder] {
         let reply: ListReply = try call("operations/list", ListFoldersRequest(parent))
         return reply.folders(in: parent)
+    }
+
+    func files(in folder: RcloneClient.Folder) async throws -> [RcloneClient.RemoteFile] {
+        try await listFiles(at: Place(folder))
     }
 
     func encryptedFiles(
@@ -62,7 +70,7 @@ actor Engine {
         let encrypted = try place(of: location.encrypted(with: encryption))
         let files = try await listFiles(at: encrypted)
         if files.isEmpty {
-            let stored = try await listFiles(at: Place(location))
+            let stored = try await self.files(in: folder)
             guard stored.isEmpty else { throw RcloneClient.Error.unreadableEncryptedFolder }
         }
         return files
@@ -71,28 +79,62 @@ actor Engine {
     private func listFiles(at place: Place) async throws -> [RcloneClient.RemoteFile] {
         try Task.checkCancellation()
         let job: JobReply = try call("operations/list", ListFilesRequest(fs: place.fs, remote: place.remote))
-        let id = RcloneClient.Transfer.ID(rawValue: job.jobid)
-        do {
-            return try await waitForFiles(id)
-        } catch is CancellationError {
-            cancel(id)
-            throw CancellationError()
-        }
-    }
-
-    private func waitForFiles(_ id: RcloneClient.Transfer.ID) async throws -> [RcloneClient.RemoteFile] {
-        while true {
-            try await Task.sleep(for: pollInterval)
-            let status: ListFilesStatus = try call("job/status", JobRequest(jobid: id.rawValue))
-            guard status.finished else { continue }
-            if status.success { return status.files }
-            if status.error == "directory not found" { return [] }
-            throw FileListingFailure(message: status.error)
-        }
+        let status: ListFilesStatus = try await finishedStatus(of: job)
+        if status.success { return status.files }
+        if status.error == "directory not found" { return [] }
+        throw FileListingFailure(message: status.error)
     }
 
     func makeFolder(_ folder: RcloneClient.Folder) throws {
         let _: NoReply = try call("operations/mkdir", FolderRequest(folder))
+    }
+
+    func deleteFolder(_ folder: RcloneClient.Folder) throws {
+        try requireBelowRoot(folder)
+        let _: NoReply = try call("operations/purge", FolderRequest(folder))
+    }
+
+    func moveFolder(
+        _ folder: RcloneClient.Folder,
+        to destination: RcloneClient.Folder
+    ) async throws {
+        try requireBelowRoot(folder)
+        try requireBelowRoot(destination)
+        let job: JobReply = try call("sync/move", MoveFolderRequest(from: folder, to: destination))
+        let status: JobStatusReply = try await finishedStatus(of: job)
+        guard status.success else { throw FolderMoveFailure(message: status.error) }
+        try removeIfLeftBehind(folder)
+    }
+
+    /// A move the cloud cannot make in place goes file by file, which empties the folder but leaves it.
+    private func removeIfLeftBehind(_ folder: RcloneClient.Folder) throws {
+        let reply: StatReply = try call("operations/stat", FolderRequest(folder))
+        guard reply.exists else { return }
+        let _: NoReply = try call("operations/rmdir", FolderRequest(folder))
+    }
+
+    private func requireBelowRoot(_ folder: RcloneClient.Folder) throws {
+        if folder.isRoot { throw RcloneClient.Error.rootFolderCannotChange }
+    }
+
+    func space(on remote: RcloneClient.Remote.Name) throws -> RcloneClient.Space {
+        let reply: SpaceReply = try call("operations/about", SpaceRequest(remote))
+        return reply.space
+    }
+
+    /// Polls `job` until it finishes; a cancelled wait stops the job too.
+    private func finishedStatus<Status: JobStatus>(of job: JobReply) async throws -> Status {
+        let id = RcloneClient.Transfer.ID(rawValue: job.jobid)
+        do {
+            while true {
+                try await Task.sleep(for: pollInterval)
+                let status: Status = try call("job/status", JobRequest(jobid: id.rawValue))
+                if status.finished { return status }
+            }
+        } catch is CancellationError {
+            cancel(id)
+            throw CancellationError()
+        }
     }
 
     private func initializeLibraryOnce() {
@@ -200,4 +242,10 @@ private struct FileListingFailure: LocalizedError {
     let message: String
 
     var errorDescription: String? { "Could not list files: \(message)" }
+}
+
+private struct FolderMoveFailure: LocalizedError {
+    let message: String
+
+    var errorDescription: String? { "Could not move the folder: \(message)" }
 }

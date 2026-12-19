@@ -13,7 +13,7 @@ The package ships two products:
 ## Installation
 
 ```swift
-.package(url: "https://github.com/ThanhHaiKhong/RcloneClient.git", from: "1.4.0"),
+.package(url: "https://github.com/ThanhHaiKhong/RcloneClient.git", from: "1.5.0"),
 ```
 
 Add `RcloneClient` to your feature targets and `RcloneClientLive` to your app target. Import
@@ -58,9 +58,14 @@ as another parameter.
 | `upload(_ file: URL, _ destination:)` | `operations/copyfile` as an async job; yields a `Transfer` about every half second from `job/status` and the job's own `core/stats` group (bytes sent and total, the current speed and the time left), and stops the job when the stream is cancelled. |
 | `download(_ source:, _ file: URL)` | `operations/copyfile` the other way, from the remote to a local file, with the same progress. |
 | `cancel(_:)` | `job/stop`. |
+| `deleteFile(_ file:)` | `operations/deletefile`; an encrypted `Destination` is found by the name it was copied under. The cloud decides what a delete keeps: Google Drive moves the file to its trash, Dropbox keeps it among its deleted files. |
+| `files(_ folder:)` | `operations/list` with `filesOnly`, as an async job: the files directly inside the folder, with the names and sizes they are stored with; a missing folder has none. |
 | `encryptedFiles(_ folder:, _ encryption:)` | Lists files directly inside the folder through a read-only crypt remote, returning decrypted names and sizes. |
 | `folders(_ parent:)` | `operations/list` with `dirsOnly`: the folders directly inside `parent`, sorted by name as Finder sorts them. |
 | `makeFolder(_:)` | `operations/mkdir`. |
+| `deleteFolder(_:)` | `operations/purge`: the folder and everything inside it. The root throws `.rootFolderCannotChange`. |
+| `moveFolder(_ folder:, _ destination:)` | `sync/move` with `deleteEmptySrcDirs`, as an async job: on one remote the cloud moves the folder in place where it can, else rclone moves it file by file into `destination` (an existing one takes in the contents) and the emptied folder is removed. The root, as either end, throws `.rootFolderCannotChange`. |
+| `space(_ remote:)` | `operations/about`: the remote's total, used, free and trashed bytes, each nil when its cloud does not tell. |
 
 A `Destination` set `encrypted(with: Encryption(password:))` is kept in rclone's
 [crypt](https://rclone.org/crypt/) format: an upload encrypts the file's contents and its name under

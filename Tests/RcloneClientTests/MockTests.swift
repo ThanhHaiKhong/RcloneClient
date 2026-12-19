@@ -15,4 +15,12 @@ struct MockTests {
         #expect(finished.isFinished)
         #expect(finished.fractionCompleted == 1)
     }
+
+    @Test func theHappyCloudHasRoomLeftAndTheNoopCloudTellsNothing() async throws {
+        let happy = try await RcloneClient.happy.space("gdrive")
+        let noop = try await RcloneClient.noop.space("gdrive")
+
+        #expect(try #require(happy.freeBytes) > 0)
+        #expect(noop == RcloneClient.Space())
+    }
 }
