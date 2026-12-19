@@ -227,6 +227,18 @@ struct WireTests {
         #expect(place.remote.isEmpty)
     }
 
+    @Test func aFolderIsDeletedOrStatedAsAnEntryOfItsParent() {
+        let nested = Place(entryOf: RcloneClient.Folder(remote: "gdrive", path: "Photos/Trips"))
+        let topLevel = Place(entryOf: RcloneClient.Folder(remote: "dropbox", path: "Trips"))
+        let absolute = Place(entryOf: RcloneClient.Folder(remote: "local", path: "/var/mobile/tmp/Trips"))
+
+        #expect(nested == Place(RcloneClient.Destination(remote: "gdrive", folder: "Photos", fileName: "Trips")))
+        #expect(topLevel.fs == "dropbox:")
+        #expect(topLevel.remote == "Trips")
+        #expect(absolute.fs == "local:/var/mobile/tmp")
+        #expect(absolute.remote == "Trips")
+    }
+
     @Test func aFolderMovesAsAJobThatRemovesTheFoldersItEmptied() throws {
         let request = MoveFolderRequest(
             from: RcloneClient.Folder(remote: "gdrive", path: "Photos/Trips"),

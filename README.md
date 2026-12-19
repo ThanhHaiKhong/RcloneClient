@@ -13,7 +13,7 @@ The package ships two products:
 ## Installation
 
 ```swift
-.package(url: "https://github.com/ThanhHaiKhong/RcloneClient.git", from: "1.5.0"),
+.package(url: "https://github.com/ThanhHaiKhong/RcloneClient.git", from: "1.5.1"),
 ```
 
 Add `RcloneClient` to your feature targets and `RcloneClientLive` to your app target. Import

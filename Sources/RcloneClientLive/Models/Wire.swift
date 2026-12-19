@@ -104,6 +104,14 @@ struct Place: Equatable, Encodable {
         remote = ""
     }
 
+    /// `folder` as an entry of its parent folder, which keeps a leading slash in the parent's path; rclone
+    /// drops it from a `remote`, so a folder named by its full path there is looked for in the wrong place.
+    init(entryOf folder: RcloneClient.Folder) {
+        let parent = (folder.path as NSString).deletingLastPathComponent
+        fs = "\(folder.remote.rawValue):\(parent)"
+        remote = folder.name
+    }
+
     /// `destination` through an on-the-fly crypt remote over its remote's root, so the folders on the way
     /// keep their names and only the file is encrypted. The remote is quoted because it ends in a colon.
     init(

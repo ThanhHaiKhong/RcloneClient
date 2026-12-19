@@ -91,7 +91,7 @@ actor Engine {
 
     func deleteFolder(_ folder: RcloneClient.Folder) throws {
         try requireBelowRoot(folder)
-        let _: NoReply = try call("operations/purge", FolderRequest(folder))
+        let _: NoReply = try call("operations/purge", Place(entryOf: folder))
     }
 
     func moveFolder(
@@ -108,9 +108,10 @@ actor Engine {
 
     /// A move the cloud cannot make in place goes file by file, which empties the folder but leaves it.
     private func removeIfLeftBehind(_ folder: RcloneClient.Folder) throws {
-        let reply: StatReply = try call("operations/stat", FolderRequest(folder))
+        let entry = Place(entryOf: folder)
+        let reply: StatReply = try call("operations/stat", entry)
         guard reply.exists else { return }
-        let _: NoReply = try call("operations/rmdir", FolderRequest(folder))
+        let _: NoReply = try call("operations/rmdir", entry)
     }
 
     private func requireBelowRoot(_ folder: RcloneClient.Folder) throws {
